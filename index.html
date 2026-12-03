@@ -4451,6 +4451,18 @@ body,.app-shell,.app-main,.page-banner{background:var(--bg);}
   .dqf-editor{grid-template-columns:1fr 1fr;}
 }
 @media (prefers-reduced-motion:reduce){.dqf *{transition:none !important;}}
+
+/* Materials donut (Dec 2026 reference): full-width legend, regular names, bold counts, muted percents */
+#widgetsRow .mat-body.is-stacked{align-items:stretch !important;gap:18px !important;}
+#widgetsRow .is-stacked #donutWrap{align-self:center !important;}
+#donutWrap .donut-center-val{font-size:calc(var(--dz,150px) * .165) !important;font-weight:600 !important;letter-spacing:-.01em !important;}
+#donutWrap .donut-center-sub{font-size:14px !important;font-weight:400 !important;text-transform:none !important;letter-spacing:0 !important;color:var(--text-3) !important;margin-top:2px !important;max-width:none !important;}
+#widgetsRow .is-stacked #matLegend{width:100% !important;margin:0 !important;grid-template-columns:10px minmax(0,1fr) auto 44px !important;column-gap:12px !important;row-gap:2px !important;}
+#widgetsRow .is-stacked #matLegend .mat-leg-item{padding:4px 0 !important;}
+#widgetsRow .is-stacked #matLegend .mat-dot{width:10px;height:10px;}
+#widgetsRow .is-stacked #matLegend .mat-lbl{font-size:15px !important;font-weight:400 !important;color:var(--text) !important;}
+#widgetsRow .is-stacked #matLegend .mat-val{padding-left:0 !important;font-size:15px !important;font-weight:600 !important;color:var(--text) !important;}
+#widgetsRow .is-stacked #matLegend .mat-pct{font-size:15px !important;font-weight:400 !important;color:var(--text-3) !important;text-align:right;}
 </style>
 <script>
 /* Calypso progress mark: a droplet filling and draining. size: '' (15px) | 'lg' (26px) | 'xl' (44px) */
@@ -5718,7 +5730,7 @@ function buildMaterials(){
     <div class="mat-body">
       <div class="donut-wrap" id="donutWrap">
         <svg id="donutSvg" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg"></svg>
-        <div class="donut-center"><div class="donut-center-val" id="dCVal">22.8k</div><div class="donut-center-sub" id="dCSub">Lines</div></div>
+        <div class="donut-center"><div class="donut-center-val" id="dCVal">22.8k</div><div class="donut-center-sub" id="dCSub">In-service</div></div>
       </div>
       <div class="mat-legend" id="matLegend"></div>
     </div>`;
@@ -5772,7 +5784,7 @@ function buildDonut(){
   MSEGS.forEach(s=>{
     const pct=s.count/total;
     const li=document.createElement('div');li.className='mat-leg-item';li.dataset.k=s.key;li.title=`${s.count.toLocaleString()} lines`;
-    li.innerHTML=`<div class="mat-dot" style="background:${s.color};"></div><span class="mat-lbl">${s.lbl}</span><span class="mat-val num">${s.count>=1000?(s.count/1000).toFixed(1).replace(/\.0$/,'')+'k':s.count.toLocaleString()}</span><span class="mat-pct num">${pct>0&&pct<0.01?'<1':(pct*100).toFixed(0)}%</span>`;
+    li.innerHTML=`<div class="mat-dot" style="background:${s.color};"></div><span class="mat-lbl">${s.lbl}</span><span class="mat-val num">${s.count.toLocaleString()}</span><span class="mat-pct num">${pct>0?Math.max(1,Math.round(pct*100)):0}%</span>`;
     li.addEventListener('click',()=>filterMat(s.key,s.lbl));
     leg.appendChild(li);
   });
@@ -5784,7 +5796,7 @@ function fitMatLayout(){
   const leg=document.getElementById('matLegend'); if(!leg) return;
   body.classList.add('is-stacked');
   const room=body.clientHeight-leg.offsetHeight-14;
-  body.style.setProperty('--dz', Math.max(100, Math.min(124, room - 20))+'px');
+  body.style.setProperty('--dz', Math.max(110, Math.min(156, room - 4))+'px');
   if(!body._ro && window.ResizeObserver){ body._ro=new ResizeObserver(()=>{ clearTimeout(body._t); body._t=setTimeout(fitMatLayout,60); }); body._ro.observe(body.parentNode); }
 }
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>fitMatLayout());
@@ -5806,7 +5818,7 @@ function filterMat(key,lbl){
     if(seg){if(cv)cv.textContent=(seg.count/1000).toFixed(1)+'k';if(cs)cs.textContent=seg.lbl;}
     updateFI('EPA Classification: '+lbl);
   } else {
-    if(cv)cv.textContent='22.8k';if(cs)cs.textContent='Lines';
+    if(cv)cv.textContent='22.8k';if(cs)cs.textContent='In-service';
     updateFI();
   }
 }
@@ -6034,7 +6046,7 @@ function filterVP3Bucket(i){
     document.querySelectorAll('.vp3h-col').forEach(c=>c.classList.remove('hi'));
     document.querySelectorAll('.mat-leg-item').forEach(e=>e.classList.remove('active'));
     const cv=document.getElementById('dCVal'),cs=document.getElementById('dCSub');
-    if(cv)cv.textContent='22.8k';if(cs)cs.textContent='Lines';
+    if(cv)cv.textContent='22.8k';if(cs)cs.textContent='In-service';
   };
   if(vp3ActiveBucket===i){
     vp3ActiveBucket=null;activeMat=null;activeBin=null;
@@ -6111,7 +6123,7 @@ function filterBin(i,b){
     return;
   }
   activeBin=i;document.querySelectorAll('.mh-col').forEach(c=>c.classList.toggle('hi',parseInt(c.dataset.i)===i));
-  if(activeMat){activeMat=null;document.querySelectorAll('.mat-leg-item').forEach(e=>e.classList.remove('active'));const cv=document.getElementById('dCVal'),cs=document.getElementById('dCSub');if(cv)cv.textContent='22.8k';if(cs)cs.textContent='Lines';if(window.clearInventoryMatFilter)window.clearInventoryMatFilter();}
+  if(activeMat){activeMat=null;document.querySelectorAll('.mat-leg-item').forEach(e=>e.classList.remove('active'));const cv=document.getElementById('dCVal'),cs=document.getElementById('dCSub');if(cv)cv.textContent='22.8k';if(cs)cs.textContent='In-service';if(window.clearInventoryMatFilter)window.clearInventoryMatFilter();}
   if(vp3ActiveBucket!==null){vp3ActiveBucket=null;document.querySelectorAll('.vp3h-col').forEach(c=>c.classList.remove('hi'));}
   if(window.setInventoryScoreFilter) window.setInventoryScoreFilter(b.lo,b.hi);
   updateFI('Lead Score: '+b.label);
@@ -8683,7 +8695,7 @@ function clearAll(){
   document.querySelectorAll('.mat-leg-item').forEach(e=>e.classList.remove('active'));
   document.querySelectorAll('.mh-col').forEach(c=>c.classList.remove('hi'));
   document.querySelectorAll('.vp3h-col').forEach(c=>c.classList.remove('hi'));
-  const cv=document.getElementById('dCVal'),cs=document.getElementById('dCSub');if(cv)cv.textContent='22.8k';if(cs)cs.textContent='Lines';
+  const cv=document.getElementById('dCVal'),cs=document.getElementById('dCSub');if(cv)cv.textContent='22.8k';if(cs)cs.textContent='In-service';
   document.getElementById('fi').className='fi';
   window._chartFilterTxt='';
   if(window.clearInventoryMatFilter) window.clearInventoryMatFilter();
