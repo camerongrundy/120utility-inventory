@@ -12644,13 +12644,13 @@ function pwGateToggleVisibility(){
     var tags = '<span class="loc-tag">' + escapeHtml(r.status || 'Status not set') + '</span>'
       + (r.own ? '<span class="loc-tag">' + escapeHtml(r.own) + ' ownership</span>' : '')
       + (x.install ? '<span class="loc-tag">Installed ' + escapeHtml(x.install) + '</span>' : '')
-      + (x.pool && x.pool !== 'Not recorded' ? '<span class="loc-tag' + (x.pool === 'In validation pool' ? ' warn' : '') + '">' + escapeHtml(x.pool) + '</span>' : '');
+      + '';
     return '<section class="sl-card as-sum" data-cardkey="asum"><div class="sl-card-head"><h4>Summary</h4><span class="sl-muted as-sum-lock">' + SL_LOCK + 'System calculated</span></div>'
       + '<div class="loc-addrs">'
       + '<div class="loc-addr"><div class="loc-sub">EPA material classification' + tip('Calculated from the system-owned and customer-owned materials. Change those below to update it.') + '</div><div class="as-sum-badge">' + badgeHtml(escapeHtml(r.epa || 'Material Unknown'), r.epaCls) + '</div></div>'
-      + '<div class="loc-addr"><div class="loc-sub">Verification' + tip('Set when a verification is recorded with Verify Asset.') + '</div><div class="as-sum-val"><b>' + escapeHtml(x.visual || 'Not verified') + '</b><span class="as-sum-when">' + (vd ? 'Last verified ' + escapeHtml(vd) : 'No verification recorded') + '</span></div></div>'
-      + '<div class="loc-addr"><div class="loc-sub">System-owned material</div><div class="as-sum-badge">' + badgeHtml(escapeHtml(sysM), slClsFor(r.sys || '')) + '</div></div>'
-      + '<div class="loc-addr"><div class="loc-sub">Customer-owned material</div><div class="as-sum-badge">' + badgeHtml(escapeHtml(custM), slClsFor(r.cust || '')) + '</div></div>'
+      + '<div class="loc-addr"><div class="loc-sub">EPA classification basis' + tip('How the EPA classification was determined. Change it in Service line details below.') + '</div><div class="as-sum-val"><b>' + escapeHtml(slDisplay(r, ['x.basis','','select','basis'])) + '</b></div></div>'
+      + '<div class="loc-addr"><div class="loc-sub">Visually verified' + tip('Whether someone has physically seen the pipe on each side of the line. Set when a verification is recorded with Verify Asset.') + '</div><div class="as-sum-val"><b>' + escapeHtml(x.visual || 'Not verified') + '</b><span class="as-sum-when">' + (vd ? 'Last verified ' + escapeHtml(vd) : 'No verification recorded') + '</span></div></div>'
+      + '<div class="loc-addr"><div class="loc-sub">Non-lead validation pool' + tip('Whether this line is in the random sample LCRI uses to check that non-lead records are right. Lines in the pool need a field verification.') + '</div><div class="as-sum-val">' + (x.pool === 'In validation pool' ? '<span class="loc-tag warn">In validation pool</span>' : '<b>' + escapeHtml(x.pool || 'Not recorded') + '</b>') + '</div></div>'
       + '</div><div class="loc-tags">' + tags + '</div></section>';
   }
   function slCardShell(r, cardKey, title, body){
