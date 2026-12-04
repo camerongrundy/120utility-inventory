@@ -3179,6 +3179,7 @@ html:has(.geo-flyout-bg.open),html:has(.prog-modal-bg.open),html:has(.modal-bg.o
 .as-sum-val b{font-size:17px;font-weight:600;color:var(--text);}
 .as-sum-val{gap:6px 12px;flex-wrap:wrap;}
 .as-sum-when{font-size:14px;color:var(--text-2);}
+.sl-verif-on{font-size:13px;color:var(--text-3);margin-left:10px;white-space:nowrap;}
 .rec-body .sl-grid{row-gap:12px !important;}
 .rec-body .sl-lbl{margin-bottom:3px !important;}
 .rec-body .sl-card.is-editing .sl-grid{row-gap:14px !important;}
@@ -12415,8 +12416,7 @@ function pwGateToggleVisibility(){
     var x = slExtra(r);
     return {
       summary: { title:'Service line details', fields:[
-        ['status','Status','select','status'], ['own','Ownership','select','own'],
-        ['x.install','Installation date','year'], ['x.basis','EPA classification basis','select','basis']
+        ['status','Status','select','status'], ['own','Ownership','select','own']
       ], more:[
         ['x.desc','Description','textarea',null,{full:true}],
         ['extId','Service line external ID','text',null,{full:true}],
@@ -12426,7 +12426,7 @@ function pwGateToggleVisibility(){
       ]},
       sys: { title:'System-owned service line', help:'The part of the line the water system owns, usually from the main to the curb stop.', fields:[
         ['sys','Material','select','sys',{accent:true}], ['x.sysInstall','Installation date','year'],
-        ['x.sysBasis','Classification basis','select','basis'], ['x.sysMethod','Verification method','select','method']
+        ['x.sysBasis','Classification basis','select','basis'], ['x.sysMethod','Verification method','select','method',{verif:'x.sysVerifDate'}]
       ], more:[
         ['x.sysBasisNotes','Classification basis notes','text'], ['x.sysVerifDate','Verification date','date'],
         ['x.sysBy','Verified by','text'],
@@ -12437,7 +12437,7 @@ function pwGateToggleVisibility(){
       ]},
       cust: { title:'Customer-owned service line', help:'The part of the line the property owner owns, usually from the curb stop into the building.', fields:[
         ['cust','Material','select','cust',{accent:true}], ['x.custInstall','Installation date','year'],
-        ['x.custBasis','Classification basis','select','basis'], ['x.custMethod','Verification method','select','method']
+        ['x.custBasis','Classification basis','select','basis'], ['x.custMethod','Verification method','select','method',{verif:'x.custVerifDate'}]
       ], more:[
         ['x.custBasisNotes','Classification basis notes','text'], ['x.custVerifDate','Verification date','date'],
         ['x.custBy','Verified by','text'],
@@ -12448,9 +12448,9 @@ function pwGateToggleVisibility(){
       ]},
       fit: { title:'Fittings', help:'Couplings, valves and other fittings along the line. Lead fittings are reported separately from the pipe material.', fields:[
         ['x.fittings','Fittings','select','yn'], ['x.fitMat','Material','select','fitMat'],
-        ['x.fitMethod','Verification method','select','method'], ['x.fitDate','Verification date','date']
+        ['x.fitMethod','Verification method','select','method',{verif:'x.fitDate'}]
       ], more:[
-        ['x.fitBy','Verified by','text']
+        ['x.fitDate','Verification date','date'], ['x.fitBy','Verified by','text']
       ]},
       other: { title:'Other', fields:[
         ['x.leadSolder','Lead solder','select','yn'], ['x.otherLead','Other lead equipment','select','yn']
@@ -12549,6 +12549,11 @@ function pwGateToggleVisibility(){
   }
   var SL_HELP = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M6.4 6.2a1.7 1.7 0 0 1 3.3.5c0 1.1-1.6 1.4-1.6 2.4M8 11.2v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
   var SL_LOCK = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.8" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  function slVerifOn(d, method){
+    if(!method || !d) return '';
+    var dt = new Date(d + 'T12:00:00'); if(isNaN(dt)) return '';
+    return '<span class="sl-verif-on">Last verified on ' + dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) + '</span>';
+  }
   function slFieldHtml(r, f, cardKey, editing){
     var o = f[4] || {};
     if(o.viewOnly && editing) return '';
@@ -12565,7 +12570,7 @@ function pwGateToggleVisibility(){
     var matKey = f[0] === 'sys' || f[0] === 'cust' || f[0] === 'epa';
     var val = editing ? slControl(r, f, cardKey)
       : matKey ? '<div class="sl-val">' + badgeHtml(escapeHtml(slDisplay(r, f)), f[0] === 'epa' ? r.epaCls : slClsFor(slGet(r, f[0]) || '')) + '</div>'
-      : '<div class="sl-val' + (o.accent ? ' accent' : '') + '">' + escapeHtml(slDisplay(r, f)) + '</div>';
+      : '<div class="sl-val' + (o.accent ? ' accent' : '') + '">' + escapeHtml(slDisplay(r, f)) + (o.verif ? slVerifOn(slGet(r, o.verif), slGet(r, f[0])) : '') + '</div>';
     var help = o.help ? ' <span class="sl-help" tabindex="0" role="img" aria-label="'+escapeHtml(o.help)+'" data-tip="'+escapeHtml(o.help)+'">'+SL_HELP+'</span>' : '';
     if(o.lock) help += '<span class="sl-lock-ico">'+SL_LOCK+'</span>';
     if(o.lock){
@@ -12629,7 +12634,7 @@ function pwGateToggleVisibility(){
               var shown = !v ? 'Not recorded' : f[2] === 'date' ? new Date(v + 'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : v;
               if(f[0] === 'notes' && !v) return '';
               if(!cnOpen && CN_TOP.indexOf(f[0]) < 0) return '';
-              return '<div class="sl-field' + (f[4] && f[4].full ? ' full' : '') + '"><div class="sl-lbl">' + f[1] + '</div><div class="sl-val">' + (f[0] === 'cls' && v ? badgeHtml(escapeHtml(v), slClsFor(v)) : escapeHtml(shown)) + '</div></div>';
+              return '<div class="sl-field' + (f[4] && f[4].full ? ' full' : '') + '"><div class="sl-lbl">' + f[1] + '</div><div class="sl-val">' + (f[0] === 'cls' && v ? badgeHtml(escapeHtml(v), slClsFor(v)) : escapeHtml(shown) + (f[0] === 'method' ? slVerifOn(c.date, v) : '')) + '</div></div>';
             }).join('') + '</div></div>';
       }).join('') + '</div>'
         + '<button type="button" class="sl-more" data-more="conn" aria-expanded="' + cnOpen + '"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l6 5-6 5z" fill="currentColor"/></svg> ' + (cnOpen ? 'Show less' : 'Show ' + x.conns.reduce(function(t, c){ return t + CN_FIELDS.filter(function(f){ return CN_TOP.indexOf(f[0]) < 0 && !(f[0] === 'notes' && !c.notes); }).length; }, 0) + ' more') + '</button>';
@@ -12648,7 +12653,7 @@ function pwGateToggleVisibility(){
     return '<section class="sl-card as-sum" data-cardkey="asum"><div class="sl-card-head"><h4>Summary</h4><span class="sl-muted as-sum-lock">' + SL_LOCK + 'System calculated</span></div>'
       + '<div class="loc-addrs">'
       + '<div class="loc-addr"><div class="loc-sub">EPA material classification' + tip('Calculated from the system-owned and customer-owned materials. Change those below to update it.') + '</div><div class="as-sum-badge">' + badgeHtml(escapeHtml(r.epa || 'Material Unknown'), r.epaCls) + '</div></div>'
-      + '<div class="loc-addr"><div class="loc-sub">EPA classification basis' + tip('How the EPA classification was determined. Change it in Service line details below.') + '</div><div class="as-sum-val"><b>' + escapeHtml(slDisplay(r, ['x.basis','','select','basis'])) + '</b></div></div>'
+      + '<div class="loc-addr"><div class="loc-sub">EPA classification basis' + tip('How the EPA classification was determined, based on the system-owned and customer-owned records.') + '</div><div class="as-sum-val"><b>' + escapeHtml(slDisplay(r, ['x.basis','','select','basis'])) + '</b></div></div>'
       + '<div class="loc-addr"><div class="loc-sub">Visually verified' + tip('Whether someone has physically seen the pipe on each side of the line. Set when a verification is recorded with Verify Asset.') + '</div><div class="as-sum-val"><b>' + escapeHtml(x.visual || 'Not verified') + '</b><span class="as-sum-when">' + (vd ? 'Last verified ' + escapeHtml(vd) : 'No verification recorded') + '</span></div></div>'
       + '<div class="loc-addr"><div class="loc-sub">Non-lead validation pool' + tip('Whether this line is in the random sample LCRI uses to check that non-lead records are right. Lines in the pool need a field verification.') + '</div><div class="as-sum-val">' + (x.pool === 'In validation pool' ? '<span class="loc-tag warn">In validation pool</span>' : '<b>' + escapeHtml(x.pool || 'Not recorded') + '</b>') + '</div></div>'
       + '</div><div class="loc-tags">' + tags + '</div></section>';
