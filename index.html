@@ -4472,6 +4472,183 @@ body,.app-shell,.app-main,.page-banner{background:var(--bg);}
 #widgetsRow .is-stacked #matLegend .mat-lbl{font-size:15px !important;font-weight:400 !important;color:var(--text) !important;}
 #widgetsRow .is-stacked #matLegend .mat-val{padding-left:0 !important;font-size:15px !important;font-weight:600 !important;color:var(--text) !important;}
 #widgetsRow .is-stacked #matLegend .mat-pct{font-size:15px !important;font-weight:400 !important;color:var(--text-3) !important;text-align:right;}
+
+/* ===== DQ focus workflows (Dec 7) ===== */
+.dqf-rail-note{margin:0 8px;font-size:13px;line-height:1.5;color:var(--text-2);}
+.dqf-allchecks{display:flex;align-items:center;gap:9px;width:100%;margin:14px 0 4px;padding:10px 10px;border:1px solid var(--border-2);border-radius:var(--r);background:var(--surface);font:inherit;text-align:left;cursor:pointer;color:var(--text);}
+.dqf-allchecks:hover{border-color:var(--brand);background:var(--brand-tint);}
+.dqf-allchecks-ico{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--brand-tint);color:var(--brand);}
+.dqf-allchecks:hover .dqf-allchecks-ico{background:var(--surface);}
+.dqf-allchecks-t{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.dqf-allchecks-t b{font-size:13.5px;font-weight:600;color:var(--brand);white-space:nowrap;}
+.dqf-allchecks-t small{font-size:12px;color:var(--text-3);}
+@media (max-width:920px){.dqf-allchecks{width:auto;margin:0;flex:none;padding:6px 10px;}.dqf-allchecks-t small{display:none;}.dqf-allchecks-ico{width:26px;height:26px;}}
+.dqf-choose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.dqf-ch{padding:22px;display:flex;flex-direction:column;gap:12px;}
+.dqf-ch-top{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:10px;}
+.dqf-ch-top h2{margin:0;font-size:18px;font-weight:600;line-height:1.3;}
+.dqf-ch-top .dqf-tag{flex:none;}
+.dqf-ch p{margin:0;font-size:14px;line-height:1.5;color:var(--text-2);}
+.dqf-ch-n{display:flex;align-items:baseline;gap:8px;padding-top:4px;}
+.dqf-ch-n b{font-size:32px;font-weight:600;line-height:1;color:var(--text);}
+.dqf-ch-n span{font-size:14px;color:var(--text-2);}
+.dqf-ch-steps{font-size:12px;color:var(--text-3);line-height:1.45;}
+.dqf-ch-f{margin-top:auto;padding-top:8px;display:flex;}
+.dqf-ch-f .b{width:100%;}
+@media (max-width:920px){.dqf-choose{grid-template-columns:1fr;}}
+.dqf-trk{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 12px 10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);}
+.dqf-trk-l{display:flex;flex-direction:column;gap:2px;margin-right:auto;}
+.dqf-trk-l b{font-size:13px;font-weight:600;color:var(--text);}
+.dqf-trk-l span{font-size:12px;color:var(--text-3);}
+.dqf-trk-list{display:flex;gap:8px;flex-wrap:wrap;}
+.dqf-trk-item{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 8px 0 14px;border:1px solid var(--border-2);border-radius:999px;background:var(--surface);font:inherit;font-size:13px;font-weight:500;color:var(--text-2);cursor:pointer;}
+.dqf-trk-item:hover{border-color:var(--btn-line);color:var(--text);}
+.dqf-trk-item.is-on{border-color:var(--brand);background:var(--brand-tint);color:var(--brand);font-weight:600;}
+.dqf-step[disabled]{cursor:default;opacity:.75;}
+.dqf-edge-txt{font-size:14px !important;color:var(--text) !important;line-height:1.5;}
+.dqf-tabs{display:flex;gap:4px;padding:10px 16px 0;border-bottom:1px solid var(--border);}
+.dqf-tab{border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--text-2);padding:10px 12px 12px;cursor:pointer;box-shadow:inset 0 -2px 0 transparent;}
+.dqf-tab span{margin-left:4px;color:var(--text-3);font-weight:500;}
+.dqf-tab:hover{color:var(--text);}
+.dqf-tab[aria-selected="true"]{color:var(--brand);font-weight:600;box-shadow:inset 0 -2px 0 var(--brand);}
+.dqf-tab[aria-selected="true"] span{color:var(--brand);}
+.dqf-tbl2{table-layout:fixed;}
+.dqf-tbl2 td{vertical-align:middle;}
+.dqf-addr{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.dqf-addr b{font-size:14px;font-weight:600;color:var(--text);}
+.dqf-addr > span{font-size:13px;color:var(--text-2);}
+.dqf-idlink{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(41,64,136,.35);}
+.dqf-idlink:hover{text-decoration-color:currentColor;}
+.dqf-vld{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:2px 0 0;font:inherit;font-size:13px;font-weight:500;color:var(--brand);cursor:pointer;}
+.dqf-vld:hover{text-decoration:underline;text-underline-offset:3px;}
+.dqf-dash{color:var(--text-3);}
+.dqf-yf,.dqf-mat{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.dqf-yf .dqf-tag,.dqf-mat .dqf-tag,.dqf-rv2-c .dqf-tag{flex:none;align-self:center;}
+.dqf-tbl2 th{white-space:normal;line-height:1.35;vertical-align:bottom;}
+html:has(#dqFunnel:not([hidden])) #toastContainer{display:none !important;}
+.dqf-yf b,.dqf-yb b{font-size:14px;font-weight:600;color:var(--text);}
+.dqf-yb,.dqf-basis{display:flex;flex-direction:column;gap:4px;}
+.dqf-basis small{font-size:12px;color:var(--text-3);line-height:1.35;}
+.dqf-warnline{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:#A86000;}
+.dqf-tbl2 tr.is-review td{background:#FFFCF3;}
+.dqf-tbl2 tr.is-review td:first-child{box-shadow:inset 3px 0 0 #E08A1C;}
+.dqf-src{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--text);}
+.dqf-srclink{color:var(--brand);font-weight:500;}
+.dqf-tip{position:relative;display:inline-grid;place-items:center;color:var(--text-3);cursor:help;border-radius:50%;}
+.dqf-tip:hover,.dqf-tip:focus-visible{color:var(--brand);}
+.dqf-tip::after{content:attr(data-tip);position:absolute;right:-8px;bottom:calc(100% + 8px);width:240px;padding:9px 12px;border-radius:8px;background:#21252B;color:#fff;font-size:12px;font-weight:400;line-height:1.45;white-space:normal;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:20;}
+.dqf-tip:hover::after,.dqf-tip:focus-visible::after{opacity:1;transform:none;}
+.dqf-newcls{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--ok-tint,#E5F5EF);color:var(--ok,#007F4A);font-size:13px;font-weight:600;line-height:1.4;}
+.dqf-lid{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;}
+.dqf-lid .dqf-idlink{text-align:left;}
+.dqf-lid .dqf-idlink{font-weight:700;font-size:14px;color:var(--text);text-decoration-color:rgba(33,37,43,.25);height:auto;}
+.dqf-lid span{font-size:13px;color:var(--text-3);}
+.dqf-sugg-badge{display:inline-block;padding:4px 10px;border-radius:8px;background:var(--ok-tint,#E5F5EF);color:#00663B;font-size:13px;font-weight:600;line-height:1.4;}
+.dqf-sugg-badge.is-edit{background:var(--brand-tint);color:var(--brand);}
+.dqf-nosugg{font-size:13px;color:var(--text-3);}
+.dqf-decided{display:flex;align-items:center;justify-content:flex-end;gap:12px;}
+.dqf-decided small{font-size:12px;color:var(--text-3);}
+.dqf-dec-lbl{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;}
+.dqf-dec-lbl.is-ok{color:var(--ok,#007F4A);}
+.dqf-dec-lbl.is-ign{color:var(--text-2);}
+.dqf-dec-lbl.is-del{color:var(--crit,#D70049);}
+.dqf-undo{display:inline-flex;align-items:center;gap:5px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--brand);padding:6px 8px;border-radius:8px;cursor:pointer;}
+.dqf-undo:hover{background:var(--brand-tint);}
+.dqf-act .dqf-linkbtn{font-size:13px;padding:6px 8px;}
+.dqf-sned{display:flex;flex-direction:column;gap:14px;padding:4px 0;}
+.dqf-sned-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1.2fr) 80px 110px;gap:12px;align-items:start;}
+.dqf-sned-f{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2);}
+.dqf-usechip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ok-line,#BEE3D3);background:var(--ok-tint,#E5F5EF);color:#00663B;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;}
+.dqf-usechip:hover{border-color:#007F4A;}
+.dqf-fcount{display:flex;flex-direction:column;gap:3px;}
+.dqf-fcount span{font-size:14px;color:var(--text-2);}
+.dqf-fcount b{color:var(--text);font-weight:600;}
+.dqf-fcount small{font-size:12px;color:var(--text-3);}
+.dqf-totals{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;padding:20px 22px;}
+.dqf-total{border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;}
+.dqf-total span{font-size:12px;color:var(--text-2);}
+.dqf-total b{font-size:24px;font-weight:600;color:var(--text);}
+.dqf-total.is-zero b{color:var(--text-3);font-weight:500;}
+.dqf-total.is-warn{background:#FFF8E8;border-color:#F2DFB6;}
+.dqf-rv2-h{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--border);}
+.dqf-rv2-h h2{margin:0 auto 0 0;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px;}
+.dqf-rv2-h .dqf-pg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);}
+.dqf-rv2-list{list-style:none;margin:0;padding:4px 22px 8px;}
+.dqf-rv2-list li{display:flex;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--border);}
+.dqf-rv2-list li:last-child{border-bottom:0;}
+.dqf-rv2-a{display:flex;flex-direction:column;gap:1px;min-width:0;flex:0 0 38%;}
+.dqf-rv2-a b{font-size:14px;font-weight:600;color:var(--text);}
+.dqf-rv2-a span{font-size:12px;color:var(--text-3);}
+.dqf-rv2-c{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--text);}
+.dqf-rv2-c small{font-size:12px;color:var(--text-3);}
+.dqf-rv2-f{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 22px 16px;border-top:1px solid var(--border);font-size:13px;color:var(--text-2);}
+.dqf-rv2-f b{color:var(--text);}
+.dqf-rv2-f .dqf-pg{display:flex;align-items:center;gap:8px;}
+.dqf-rv-empty{margin:16px 22px 20px;font-size:13px;color:var(--text-3);padding:18px;border:1px dashed var(--border-2);border-radius:8px;text-align:center;}
+.dqf-proc{padding:48px 40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.dqf-proc h2{margin:6px 0 0;font-size:22px;font-weight:600;}
+.dqf-proc p{margin:0;color:var(--text-2);}
+.dqf-proc small{font-size:12px;color:var(--text-3);}
+.dqf-proc-bar{width:min(360px,100%);height:8px;}
+.dqf-proc-drop{display:inline-flex;color:var(--brand);}
+.dqf-proc-drop .spin.xl{width:56px;height:56px;overflow:visible;}
+.dqf-proc-bar i{background:var(--brand);}
+.dqf-proc-mark{width:36px;height:36px;border-radius:50%;border:3px solid var(--brand-tint);border-top-color:var(--brand);animation:dqfspin .9s linear infinite;}
+@keyframes dqfspin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.dqf-proc-mark{animation:none;}}
+.dqf-digs{display:flex;align-items:center;gap:16px;}
+.dqf-digs-ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ok-tint,#E5F5EF);color:var(--ok,#007F4A);}
+.dqf-digs b{display:block;font-size:44px;font-weight:600;line-height:1;color:var(--text);text-align:left;}
+.dqf-digs span{font-size:15px;color:var(--text-2);}
+.dqf-done-left{font-size:13px !important;color:var(--text-3) !important;}
+.dqf-done-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+@media (max-width:640px){.dqf-bulk{flex-wrap:wrap;}.dqf-bulk .dqf-bulk-l{flex:1 1 100%;}.dqf-bulk .dqf-tb-sp{display:none;}.dqf-trk-list{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;}.dqf-trk-item{flex:none;}.dqf-tab{padding:10px 8px 12px;font-size:13px;}}
+@media (max-width:920px){.dqf-totals{grid-template-columns:repeat(2,minmax(0,1fr));}.dqf-sned-grid{grid-template-columns:1fr 1fr;}.dqf-rv2-list li{flex-direction:column;align-items:flex-start;}.dqf-trk{padding:10px 12px;}}
+
+/* record flyout header (Dec 7 A.3): icon tile, type title, ID line; location card with assets strip */
+.rd-hd{display:flex;align-items:flex-start;gap:16px;padding-right:44px;}
+.rd-hd-ico{flex:none;width:64px;height:64px;border-radius:14px;background:var(--brand-tint);color:var(--brand);display:grid;place-items:center;}
+.rd-hd-t{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px;padding-top:2px;}
+.rd-hd .rec-title{padding-right:0;}
+.rd-hd .rec-sub{margin:0 !important;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--text-2);}
+.rd-hd .rec-sub > span{display:inline-flex;align-items:center;gap:6px;}
+.rd-hd .rec-sub b{font-weight:600;color:var(--text);}
+.rd-sub-sep{width:1px;height:16px;background:var(--border-2);}
+.rd-copy{display:inline-grid;place-items:center;width:24px;height:24px;border:0;background:none;border-radius:6px;color:var(--text-3);cursor:pointer;padding:0;}
+.rd-copy:hover{background:var(--surface-3);color:var(--text);}
+.rec-head{padding-bottom:18px !important;}
+.sl-lc{border:1px solid var(--border-2);border-radius:var(--r);margin-bottom:20px;background:var(--surface);}
+.sl-lc-top{display:flex;align-items:center;gap:14px;padding:16px 18px 16px 20px;}
+.sl-lc-pin{flex:none;color:var(--brand);display:grid;place-items:center;width:28px;}
+.sl-lc-pin svg{width:22px;height:22px;}
+.sl-lc-addr{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.sl-lc-addr b{font-size:18px;font-weight:600;color:var(--text);line-height:1.3;}
+.sl-lc-addr span{font-size:14px;color:var(--text-2);}
+.sl-lc-acts{flex:none;display:flex;align-items:center;gap:12px;}
+.sl-lc-serves{position:relative;}
+.sl-lc-pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 16px;border:0;border-radius:999px;background:var(--surface-3);font:inherit;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;}
+.sl-lc-pill:hover,.sl-lc-pill[aria-expanded="true"]{background:#E1E7EF;}
+.sl-lc-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:260px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(33,37,43,.14);padding:6px;display:flex;flex-direction:column;}
+.sl-lc-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:none;text-align:left;padding:9px 12px;border-radius:8px;font:inherit;cursor:pointer;color:var(--brand);}
+.sl-lc-menu button:hover{background:var(--surface-2);}
+.sl-lc-menu span{display:flex;flex-direction:column;gap:1px;}
+.sl-lc-menu b{font-size:14px;font-weight:500;color:var(--text);}
+.sl-lc-menu small{font-size:12px;color:var(--text-3);}
+.sl-lc-map{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--border-2);border-radius:12px;background:var(--surface);color:var(--brand);cursor:pointer;}
+.sl-lc-map:hover{border-color:var(--brand);background:var(--brand-tint);}
+.sl-lc-assets{display:flex;align-items:center;gap:16px;padding:12px 18px 12px 20px;border-top:1px solid var(--border);background:var(--surface-2);border-radius:0 0 var(--r) var(--r);}
+.sl-lc-lbl{flex:none;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-2);}
+.sl-lc-assets .sl-scroll{flex:1;min-width:0;}
+.sl-lc-assets .sl-scroll-track{gap:10px;}
+.sl-chip2{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--border-2);border-radius:10px;background:var(--surface);font:inherit;font-size:14px;color:var(--text);cursor:pointer;white-space:nowrap;}
+.sl-chip2:hover{border-color:var(--btn-line,#7C8390);}
+.sl-chip2.on{border:2px solid var(--brand);padding:0 13px;}
+.sl-chip2 b{font-weight:600;}
+.sl-chip2-ico{display:grid;place-items:center;color:var(--text-2);}
+.sl-chip2.on .sl-chip2-ico{color:var(--brand);}
+.sl-chip2-id{color:var(--text-2);}
+.sl-chip2 .sl-asset-dot{margin-left:4px;}
+@media (max-width:640px){.rd-sub-sep{display:none;}.rd-hd-ico{width:48px;height:48px;}.rd-hd-ico svg{width:24px;height:24px;}.sl-lc-top{flex-wrap:wrap;}.sl-lc-acts{width:100%;justify-content:space-between;}.sl-lc-assets{flex-direction:column;align-items:flex-start;gap:8px;}.sl-lc-assets .sl-scroll{width:100%;}}
 </style>
 <script>
 /* Calypso progress mark: a droplet filling and draining. size: '' (15px) | 'lg' (26px) | 'xl' (44px) */
@@ -5285,8 +5462,9 @@ html.pw-locked #pwGate{display:grid;}
     </div>
     <header class="rec-head">
       <button class="rec-x" type="button" id="rdCloseBtn" aria-label="Close record"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4.4 4.4 7.2 7.2M11.6 4.4l-7.2 7.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <div class="rd-hd"><span class="rd-hd-ico" id="rdIco" aria-hidden="true"></span><div class="rd-hd-t">
       <div class="rec-title"><h3 id="rdTitle">Service Line</h3><span class="rd-pills rd-title-tags" id="rdPills"></span></div>
-      <p class="rec-sub" id="rdSub"></p>
+      <p class="rec-sub" id="rdSub"></p></div></div>
     </header>
     <div class="drawer-body rec-body" id="rdBody"></div>
     <footer class="rec-foot rd-edit-foot" id="rdEditFoot" hidden>
@@ -12870,8 +13048,7 @@ function pwGateToggleVisibility(){
     }
     var x = slExtra(r);
     if(!slTabsFor().some(function(t){ return t[0] === slState.tab; })) slState.tab = 'asset';
-    rdTitle.textContent = 'Service Line ' + r.id;
-    rdSub.textContent = 'External ID ' + (r.extId || 'Not recorded');
+
     var matLbl = ({lead:'Lead', galv:'Galvanized (GRR)', nl:'Non-Lead', unk:'Material Unknown'})[r.epaCls] || 'Material Unknown';
     var matTone = ({lead:'crit', galv:'warn', nl:'nl', unk:'brand'})[r.epaCls] || 'brand';
     var assets = slAssetsAt(r);
@@ -12885,22 +13062,27 @@ function pwGateToggleVisibility(){
     slState.assetKey = current.kind + ':' + current.id;
     var chips = assets.map(function(a){
       var on = (a.kind + ':' + a.id) === slState.assetKey;
-      return '<button type="button" class="sl-asset' + (on ? ' on' : '') + '" data-asset="'+a.kind+':'+a.id+'" aria-pressed="'+on+'"><span class="sl-asset-txt"><b>'+a.label+'</b><span>'+a.id+'</span></span><span class="sl-asset-dot '+a.tone+'"></span></button>';
+      return '<button type="button" class="sl-chip2' + (on ? ' on' : '') + '" data-asset="'+a.kind+':'+a.id+'" aria-pressed="'+on+'" title="'+a.label+' '+a.id+'"><span class="sl-chip2-ico">'+(SL_KIND_ICO[a.kind]||SL_KIND_ICO.sl)+'</span><b>'+a.label+'</b>'+(on ? '' : '<span class="sl-chip2-id">'+a.id+'</span>')+'<span class="sl-asset-dot '+a.tone+'"></span></button>';
     }).join('');
+    $('#rdIco').innerHTML = (SL_KIND_ICO[current.kind] || SL_KIND_ICO.sl).replace(/width="16" height="16"/, 'width="30" height="30"');
+    rdTitle.textContent = current.label;
+    var cp = function(v){ return '<button type="button" class="rd-copy" data-copy="'+escapeHtml(v)+'" aria-label="Copy '+escapeHtml(v)+'" title="Copy">'+SL_COPY+'</button>'; };
+    rdSub.innerHTML = current.kind === 'sl'
+      ? '<span>120Water ID <b>' + escapeHtml(current.id) + '</b>' + cp(current.id) + '</span><span class="rd-sub-sep"></span><span>External ID <b>' + escapeHtml((current.rec || r).extId || 'Not recorded') + '</b>' + ((current.rec || r).extId ? cp((current.rec || r).extId) : '') + '</span>'
+      : '<span>Asset ID <b>' + escapeHtml(current.id) + '</b>' + cp(current.id) + '</span>';
     var editingAny = slState.editAll || Object.keys(slState.editing).some(function(k){ return slState.editing[k]; });
-    $('#rdPills').innerHTML = (['Out of Service','Stubbed','Abandoned'].indexOf(r.status) > -1 ? '<span class="sl-pill t-warn"><i></i>' + escapeHtml(r.status) + '</span>' : '') + badgeHtml(matLbl, r.epaCls);
+    $('#rdPills').innerHTML = current.kind !== 'sl' ? '' : (badgeHtml(matLbl, r.epaCls) + (['Out of Service','Stubbed','Abandoned'].indexOf(r.status) > -1 ? '<span class="sl-pill t-warn"><i></i>' + escapeHtml(r.status) + '</span>' : ''));
     var locs = x.linkedLocs, ls = locs ? Math.min(slState.locSel || 0, locs.length - 1) : 0;
     var PIN = '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.4s4.6-4.3 4.6-7.6a4.6 4.6 0 1 0-9.2 0c0 3.3 4.6 7.6 4.6 7.6Z" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.8" r="1.6" stroke="currentColor" stroke-width="1.4"/></svg>';
-    var locPick = locs
-      ? '<div class="sl-where-multi"><label class="sl-where-sel"><span>Location</span><select data-locpick="1" aria-label="Location on this service line">' + locs.map(function(l, i){ return '<option value="' + i + '"' + (i === ls ? ' selected' : '') + '>' + escapeHtml(l.label) + ' · ' + l.units + ' units · ' + l.locId + '</option>'; }).join('') + '</select></label>'
-        + '<span class="sl-where-note">This service line serves ' + locs.length + ' locations</span></div>'
-      : '';
+    var MAPI = '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.8 4.2 5.6 2.6l4.8 1.8 3.8-1.6v9L10.4 13.4 5.6 11.6l-3.8 1.6v-9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.6 2.6v9M10.4 4.4v9" stroke="currentColor" stroke-width="1.4"/></svg>';
+    var nLoc = locs ? locs.length : 1;
+    var locMenu = slState.locMenu
+      ? '<div class="sl-lc-menu" role="menu">' + (locs || [{ label:'This location', unit:'', units:'', locId:r.locId || ('LOC-' + r.id) }]).map(function(l, i){ return '<button type="button" role="menuitemradio" aria-checked="' + (i === ls) + '" data-locsel2="' + i + '"><span><b>' + escapeHtml(locs ? l.label : r.address) + '</b><small>' + (locs ? l.units + ' units · ' + l.locId : escapeHtml(r.city || '')) + '</small></span>' + (i === ls ? '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') + '</button>'; }).join('') + '</div>' : '';
     rdBody.innerHTML =
-      '<section class="sl-where"><span class="sl-where-ico">' + PIN + '</span><div class="sl-where-txt"><div class="sl-where-addr"><span>' + escapeHtml(r.address) + (locs ? ', ' + escapeHtml(locs[ls].unit) : '') + '</span><button type="button" class="link-btn sl-mapbtn" data-viewmap="1">View on map</button></div><div class="sl-where-city">' + escapeHtml(r.city || '') + '</div></div></section>'
-      + '<section class="sl-loc"><div class="sl-loc-top"><div class="sl-chip-lbl" style="margin:0">' + (locs
-        ? '<label class="sl-assets-at">Assets at <span class="sl-at-sel"><select data-locpick="1" aria-label="Building">' + locs.map(function(l, i){ return '<option value="' + i + '"' + (i === ls ? ' selected' : '') + '>' + escapeHtml(l.label) + '</option>'; }).join('') + '</select></span></label><span class="sl-at-note">' + locs.length + ' buildings on this service line</span>'
-        : 'Assets at this location') + '</div><span class="sl-count">' + assets.length + ' ASSET' + (assets.length===1?'':'S') + '</span></div>'
-      + slScroller('sl-assets', chips, 'Assets at this location') + '</section>' +
+      '<section class="sl-lc"><div class="sl-lc-top"><span class="sl-lc-pin">' + PIN + '</span><div class="sl-lc-addr"><b>' + escapeHtml(r.address) + (locs ? ', ' + escapeHtml(locs[ls].unit) : '') + '</b><span>' + escapeHtml(r.city || '') + '</span></div>'
+      + '<div class="sl-lc-acts"><div class="sl-lc-serves"><button type="button" class="sl-lc-pill" data-locmenu="1" aria-haspopup="menu" aria-expanded="' + !!slState.locMenu + '">Serves ' + nLoc + ' location' + (nLoc === 1 ? '' : 's') + '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' + locMenu + '</div>'
+      + '<button type="button" class="sl-lc-map" data-viewmap="1" aria-label="View on map" title="View on map">' + MAPI + '</button></div></div>'
+      + '<div class="sl-lc-assets"><span class="sl-lc-lbl">Assets here</span>' + slScroller('sl-assets', chips, 'Assets at this location') + '</div></section>' +
       '<div class="sl-tabs" role="tablist">' + slTabsFor().map(function(t){ return '<button type="button" role="tab" class="sl-tab" data-tab="'+t[0]+'" aria-selected="'+(slState.tab===t[0])+'">'+t[1]+'</button>'; }).join('') + '</div>' +
       '<div class="sl-panel" role="tabpanel">' + slTabBody(r, current) + '</div>';
     $('#rdEditFoot').hidden = !slState.editAll;
@@ -12915,11 +13097,25 @@ function pwGateToggleVisibility(){
     if(on){ var trk = on.parentNode, ol = on.offsetLeft - trk.offsetLeft; if(ol < trk.scrollLeft || ol + on.offsetWidth > trk.scrollLeft + trk.clientWidth) trk.scrollLeft = Math.max(0, ol - 8); } // horizontal only, never moves the panel
   }
   // horizontally scrolling chip row with arrows on both ends, shown only when the row overflows
+  document.addEventListener('click', function(e){
+    if(slState.locMenu && !e.target.closest('.sl-lc-serves')){ slState.locMenu = false; var rr = findRecord(slState.curId); if(rr) slRender(rr); }
+  }, true);
+  rdSub.addEventListener('click', function(e){
+    var t = e.target.closest('[data-copy]'); if(!t) return;
+    var txt = t.getAttribute('data-copy'); try { navigator.clipboard.writeText(txt); } catch(err){} toast('Copied ' + txt + '.');
+  });
   rdBody.addEventListener('change', function(e){
     var t = e.target.closest('[data-locpick]'); if(!t) return;
     var r = findRecord(slState.curId); if(!r) return;
     slState.locSel = Number(t.value); slRender(r);
   });
+  var SL_KIND_ICO = {
+    sl:'<svg width="16" height="16" viewBox="0 0 81 73" fill="none" aria-hidden="true"><path d="M60 25.7143L46.8947 25.7143V16.85H8.56494L8.6507 25.7143C8.6507 25.7143 8.52632 64.0883 46.8947 64.3581C53.477 64.3563 57.5185 64.3451 60 64.332L60 25.7143ZM63.9474 25.4V21.4222C63.9474 19.0588 65.8375 17.1429 68.2505 17.1429H76.6969C79.0734 17.1429 81 19.0607 81 21.4222V68.5779C81 70.9412 79.1099 72.8571 76.6969 72.8571H68.2505C65.8739 72.8571 63.9474 70.9393 63.9474 68.5779V65H64V25.4H63.9474ZM7.575 12.8571H4.25677C1.90582 12.8571 0 10.96 0 8.5759V4.28124C0 1.91678 1.90772 0 4.25677 0L51.1643 0C53.5152 0 55.4211 1.89712 55.4211 4.28124V8.5759C55.4211 10.9404 53.5133 12.8571 51.1643 12.8571H47V12.85H7.575V12.8571Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>',
+    hy:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.4 6h5.2v7.4H5.4zM6 6a2 2 0 0 1 4 0M4.2 8.6h1.2M10.6 8.6h1.2M4.6 13.4h6.8M8 2.4v1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bf:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.8 8h3M11.2 8h3M4.8 5.4h6.4v5.2H4.8zM8 5.4V3.2M6.6 3.2h2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    mt:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8.4" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M8 8.4 10.2 6.4M5.6 10.6h4.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    vl:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6v5l6-2.5L14 11V6L8 8.5 2 6ZM8 8.5V4M6.2 4h3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
   function slScroller(cls, inner, label){
     return '<div class="sl-scroll"><button type="button" class="sl-scroll-btn prev" data-scroll="-1" aria-label="Scroll left" tabindex="-1"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
       + '<div class="sl-scroll-track ' + cls + '" role="group" aria-label="' + label + '">' + inner + '</div>'
@@ -13100,6 +13296,8 @@ function pwGateToggleVisibility(){
     if((t = e.target.closest('[data-histall]'))){ var hs = t.getAttribute('data-histall'); slState.histAll = slState.histAll || {}; slState.histAll[hs] = !slState.histAll[hs]; slRender(r); return; }
     if((t = e.target.closest('[data-viewmap]'))){ slOpenMap(r); return; }
     if(e.target.closest('[data-locpick]')) return;
+    if((t = e.target.closest('[data-locmenu]'))){ slState.locMenu = !slState.locMenu; slRender(r); var f0 = rdBody.querySelector('.sl-lc-menu button'); if(f0) f0.focus(); return; }
+    if((t = e.target.closest('[data-locsel2]'))){ slState.locSel = Number(t.getAttribute('data-locsel2')); slState.locMenu = false; slRender(r); return; }
     if((t = e.target.closest('[data-scroll]'))){ var tr2 = t.parentNode.querySelector('.sl-scroll-track'); if(tr2) tr2.scrollBy({left: Number(t.getAttribute('data-scroll')) * tr2.clientWidth * 0.8, behavior:'smooth'}); return; }
     if((t = e.target.closest('[data-revert]'))){
       var idx = Number(t.getAttribute('data-revert')), ver = t.getAttribute('data-ver'), rsc = t.getAttribute('data-rscope'), xx = slExtra(r);
@@ -15721,158 +15919,149 @@ function pwGateToggleVisibility(){
 </script>
 
 <script>
-
-/* ==================== DATA QUALITY REVIEW FUNNEL ====================
-   Replaces the side flyouts for Street Name Validation, Update Year Built and Schools & Childcare
-   with a dedicated full-window flow: steps on the left, one check per step, review at the end.
-   Two layouts to compare (prototype switch in the header):
-     A — review table: one row per record, a single primary action per row, the rest in ⋯
-     B — grouped queue: records grouped by why they were flagged, group-level bulk actions,
-         a decision control per row, and a one-at-a-time mode with keyboard shortcuts. */
+/* ==================== DATA QUALITY FOCUS WORKFLOWS ====================
+   Each check is its own focus workflow. The left rail lists only the open check's steps;
+   a separate tracker above the page shows every check. Every check ends with
+   Review & Apply Changes, then a summary that leads into the next check needing attention. */
 (function(){
   'use strict';
-  var ME = 'Jordan Ellis';
-  // deterministic demo data
-  var seed = 20261203;
+  var seed = 20261207;
   function rnd(){ seed = (seed * 48271) % 2147483647; return seed / 2147483647; }
   function pick(a){ return a[Math.floor(rnd() * a.length)]; }
   function ri(lo, hi){ return lo + Math.floor(rnd() * (hi - lo + 1)); }
   var STREETS = [['Delaware Ave','14209'],['Elmwood Ave','14222'],['Hertel Ave','14216'],['Bailey Ave','14211'],['Main St','14214'],['Niagara St','14213'],['Grant St','14213'],['Kenmore Ave','14216'],['Broadway','14212'],['Fillmore Ave','14211'],['Seneca St','14210'],['Abbott Rd','14220'],['South Park Ave','14220'],['Clinton St','14206'],['Jefferson Ave','14208'],['Genesee St','14215'],['Sycamore St','14211'],['William St','14206'],['Richmond Ave','14222'],['Linwood Ave','14209'],['Parkside Ave','14214'],['Amherst St','14207'],['Tonawanda St','14207'],['Kensington Ave','14215'],['Lovejoy St','14206']];
   var locN = 9501000;
   function locId(){ locN += ri(3, 41); return String(locN); }
+  function extId(){ return rnd() < .85 ? 'SVC-' + ri(50000, 69999) : ''; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+  function nf(n){ return Number(n).toLocaleString('en-US'); }
+  function plural(n, one, many){ return nf(n) + ' ' + (n === 1 ? one : many); }
 
-  /* ---------- Street Name Validation ---------- */
-  var SN_TYPES = {
-    highway:{ label:'Highway route format', why:'Route numbers can’t be matched to a standard street name.', conf:'High' },
-    abbr:{ label:'Misspelled or abbreviated street', why:'The street name doesn’t match a known Buffalo street.', conf:'Medium' },
-    county:{ label:'County road format', why:'County road designations can’t be matched to a standard street name.', conf:'High' },
-    lot:{ label:'Lot or subdivision address', why:'Lot and subdivision addresses don’t include a street.', conf:'Low' },
-    nonum:{ label:'No house number', why:'There’s no house number, so we can’t suggest a full address.', conf:null },
-    pobox:{ label:'PO box used as service address', why:'A PO box is a mailing address, not where the line is.', conf:null }
-  };
-  var TYPOS = [['DELAWRE AV','Delaware Ave','14209'],['ELMWD AVE','Elmwood Ave','14222'],['HERTL AVE','Hertel Ave','14216'],['BAILY AV','Bailey Ave','14211'],['NIAGRA ST','Niagara St','14213'],['KENMOR AV','Kenmore Ave','14216'],['FILLMOR AVE','Fillmore Ave','14211'],['GENESE ST','Genesee St','14215'],['SYCAMOR ST','Sycamore St','14211'],['RICHMND AVE','Richmond Ave','14222'],['S PARK AV','South Park Ave','14220'],['JEFFRSON AV','Jefferson Ave','14208']];
-  var ROUTES = [['US RTE 62','US-62','14211'],['US RTE 62','US-62','14215'],['NY RTE 5','NY-5','14203'],['NY RTE 33','NY-33','14212'],['NY RTE 198','NY-198','14214']];
-  function snRows(){
+  /* ---------- data ---------- */
+  // Update Year Built: three year steps + material suggestions
+  var YB_SRC = [
+    { type:'Tax parcel data', provider:'Erie County Real Property Tax Services', date:'Oct 2026' },
+    { type:'Tax parcel data', provider:'Erie County Real Property Tax Services', date:'Oct 2026' },
+    { type:'Tax parcel data', provider:'Erie County Real Property Tax Services', date:'Oct 2026' },
+    { type:'Building permits', provider:'City of Buffalo Permit Office', date:'Aug 2026' }
+  ];
+  function yearRows(kind, n, prev){
     var out = [];
-    function add(type, n){ for(var i = 0; i < n; i++){
-      var r = { id:locId(), type:type, state:null };
-      if(type === 'highway'){ var rt = pick(ROUTES), hn = ri(12, 2400); r.addr = hn + ' ' + rt[0]; r.zip = rt[2]; r.sugg = hn + ' ' + rt[1]; }
-      else if(type === 'abbr'){ var t = pick(TYPOS), hn2 = ri(8, 1900); r.addr = hn2 + ' ' + t[0]; r.zip = t[2]; r.sugg = hn2 + ' ' + t[1]; }
-      else if(type === 'county'){ var hn3 = ri(1000, 6200), cr = pick(['150','552','208','35']); r.addr = hn3 + ' CNTY RD ' + cr; r.zip = '14218'; r.sugg = hn3 + ' County Road ' + cr; }
-      else if(type === 'lot'){ var lt = ri(1, 40), sub = pick(['SUNSET ACRES','CAZENOVIA PARK','RIVERSIDE ESTATES','PARKSIDE COMMONS']); r.addr = 'LOT ' + lt + ' ' + sub; r.zip = pick(['14224','14220','14216']); r.sugg = 'Lot ' + lt + ' ' + sub.toLowerCase().replace(/\b\w/g, function(m){ return m.toUpperCase(); }); }
-      else if(type === 'nonum'){ var st = pick(STREETS); r.addr = pick(['WATER TOWER','PUMP STATION ' + ri(1, 6), st[0].toUpperCase(), st[0].toUpperCase() + ' REAR']); r.zip = st[1]; r.sugg = ''; }
-      else { r.addr = 'PO BOX ' + ri(100, 980); r.zip = pick(['14240','14205','14225']); r.sugg = ''; }
-      r.city = 'Buffalo, NY ' + r.zip; r.ext = rnd() < .8 ? 'SVC-' + ri(50000, 69999) : '';
+    for(var i = 0; i < n + prev; i++){
+      var st = pick(STREETS), cur, found;
+      if(kind === 'found'){ cur = ''; found = ri(1898, 2014); }
+      else if(kind === 'newer'){ cur = ri(1900, 1985); found = Math.min(2016, cur + ri(4, 34)); }
+      else { cur = ri(1930, 2010); found = cur - ri(5, 40); }
+      var r = { id:locId(), ext:extId(), addr:ri(10, 2400) + ' ' + st[0], city:'Buffalo, NY ' + st[1], cur:cur ? String(cur) : '', found:String(found), src:pick(YB_SRC), state:null };
+      if(i >= n){ r.applied = i % 2 ? 'ignored' : 'accepted'; r.state = r.applied; r.appliedOn = 'Nov 18, 2026'; }
       out.push(r);
+    }
+    return out;
+  }
+  function matRows(){
+    var out = [];
+    function add(n, opt){ for(var i = 0; i < n; i++){
+      var st = pick(STREETS);
+      out.push({ id:locId(), ext:extId(), addr:ri(10, 2400) + ' ' + st[0], city:'Buffalo, NY ' + st[1],
+        year:String(opt.pre ? ri(1955, 1985) : ri(1989, 2014)), curMat:opt.lead ? 'Lead' : 'Material Unknown',
+        curBasis:opt.pre ? 'Age' : pick(['Not recorded','Records Review']), basis:'Age', lead:!!opt.lead, pre:!!opt.pre, state:null, applied:opt.prev || null });
     } }
-    add('highway', 38); add('abbr', 46); add('county', 14); add('lot', 12); add('nonum', 20); add('pobox', 12);
-    // interleave so the default list isn't sorted by type
+    add(46, {}); add(5, { lead:true }); add(4, { pre:true });
+    add(3, { prev:'accepted' }); add(2, { prev:'ignored' });
+    out.forEach(function(r){ if(r.applied){ r.state = r.applied; r.appliedOn = 'Nov 18, 2026'; } });
     return out.sort(function(a, b){ return (a.id * 7 % 13) - (b.id * 7 % 13) || a.id - b.id; });
   }
-
-  /* ---------- Update Year Built ---------- */
-  var YB_TYPES = {
-    missing:{ label:'Year built is missing', why:'Your inventory has no year built. The county’s tax parcel record has one.' },
-    newer:{ label:'County record is newer', why:'The county records a later year than your inventory.' },
-    older:{ label:'County record is older', why:'The county records an earlier year than your inventory.' }
-  };
-  function ybRows(){
-    var out = [];
-    function add(type, n){ for(var i = 0; i < n; i++){
-      var st = pick(STREETS), found, cur;
-      if(type === 'missing'){ found = ri(1898, 2014); cur = ''; }
-      else if(type === 'newer'){ cur = ri(1900, 1985); found = Math.min(2016, cur + ri(4, 30)); }
-      else { cur = ri(1930, 2010); found = cur - ri(5, 40); }
-      out.push({ id:locId(), type:type, addr:ri(10, 2400) + ' ' + st[0], city:'Buffalo, NY ' + st[1], cur:cur ? String(cur) : '', found:String(found),
-        parcel:'0' + ri(100, 999) + '.' + ri(10, 89) + '-' + ri(1, 9) + '-' + ri(10, 59), source:'Erie County Real Property · 2025', state:null });
-    } }
-    add('missing', 64); add('newer', 58); add('older', 34);
-    return out.sort(function(a, b){ return (a.id * 11 % 17) - (b.id * 11 % 17) || a.id - b.id; });
-  }
-  // NY banned lead pipe and solder in 1986; lines built from 1989 on can be classified Non-Lead without digging
-  function ybImpact(r){ var y = Number(r.state === 'edited' ? r.editVal : r.found); return y >= 1989; }
-
-  /* ---------- Schools and Childcare ---------- */
-  var SC_TYPES = {
-    childcare:{ label:'Childcare facility', why:'Licensed childcare providers at an address in your inventory.' },
-    elementary:{ label:'Elementary school', why:'Public and private elementary schools from state records.' },
-    secondary:{ label:'Secondary school', why:'Middle and high schools from state records.' }
-  };
-  var SC_CLASSES = ['Single Family Residence','Single Family Residence w/ Childcare','Multi-Family Residence','Multi-Family Residence w/ Childcare','Childcare Facility','Elementary School','Secondary School','Commercial','Other'];
+  // Schools and Childcare
   var CC_NAMES = ['Little Sprouts','Bright Beginnings','Busy Bees','Kensington Kids','Elmwood Early Learning','Sunshine Daycare','Tiny Steps','Riverside Kids Club','First Friends','Parkside Play & Learn'];
   function scRows(){
     var out = [];
-    function add(type, n){ for(var i = 0; i < n; i++){
-      var st = pick(STREETS), name, cur, prop;
-      if(type === 'childcare'){ name = pick(CC_NAMES) + (rnd() < .4 ? ' Childcare Center' : ' Daycare'); cur = pick(['Single Family Residence','Multi-Family Residence','Commercial','—']); prop = cur === 'Single Family Residence' ? 'Single Family Residence w/ Childcare' : cur === 'Multi-Family Residence' ? 'Multi-Family Residence w/ Childcare' : 'Childcare Facility'; }
-      else if(type === 'elementary'){ name = pick(['PS ','School ','Academy ']) + ri(3, 99) + ' ' + pick(['Waterfront','Hamlin Park','Riverside','Lovejoy','Discovery','Herman Badillo']); cur = pick(['—','Commercial','Other']); prop = 'Elementary School'; }
-      else { name = pick(['Bennett','Riverside','Lafayette','Hutchinson Central','East','South Park','McKinley']) + ' ' + pick(['High School','Middle School','Academy']); cur = pick(['—','Commercial','Other']); prop = 'Secondary School'; }
-      out.push({ id:locId(), type:type, addr:ri(10, 2400) + ' ' + st[0], city:'Buffalo, NY ' + st[1], name:name, cur:cur, prop:prop,
-        source: type === 'childcare' ? 'NYS OCFS Child Care Licensing' : 'NYS Education Department', conf: rnd() < .78 ? 'High' : 'Medium', state:null });
-    } }
-    add('childcare', 20); add('elementary', 12); add('secondary', 9);
+    for(var i = 0; i < 46; i++){
+      var st = pick(STREETS), kind = i < 22 ? 'cc' : i < 35 ? 'el' : 'se', name, cur, prop;
+      if(kind === 'cc'){ name = pick(CC_NAMES) + (rnd() < .4 ? ' Childcare Center' : ' Daycare'); cur = pick(['Single Family Residence','Multi-Family Residence','Commercial','']); prop = cur === 'Single Family Residence' ? 'Single Family Residence w/ Childcare' : cur === 'Multi-Family Residence' ? 'Multi-Family Residence w/ Childcare' : 'Childcare Facility'; }
+      else if(kind === 'el'){ name = pick(['PS ','School ','Academy ']) + ri(3, 99) + ' ' + pick(['Waterfront','Hamlin Park','Riverside','Lovejoy','Discovery','Herman Badillo']); cur = pick(['','Commercial','Other']); prop = 'Elementary School'; }
+      else { name = pick(['Bennett','Riverside','Lafayette','Hutchinson Central','East','South Park','McKinley']) + ' ' + pick(['High School','Middle School','Academy']); cur = pick(['','Commercial','Other']); prop = 'Secondary School'; }
+      var r = { id:locId(), ext:extId(), addr:ri(10, 2400) + ' ' + st[0], city:'Buffalo, NY ' + st[1], name:name, cur:cur, prop:prop,
+        src: kind === 'cc' ? { name:'NYS OCFS Child Care Facilities', short:'NYS OCFS', date:'Sep 2026' } : { name:'NYSED School Directory', short:'NYSED', date:'Aug 2026' }, state:null };
+      if(i >= 41){ r.applied = i % 2 ? 'ignored' : 'accepted'; r.state = r.applied; r.appliedOn = 'Nov 18, 2026'; }
+      out.push(r);
+    }
     return out.sort(function(a, b){ return (a.id * 5 % 11) - (b.id * 5 % 11) || a.id - b.id; });
   }
+  // Street Name Validation: one reason (invalid address); about 1 in 10 has a suggestion
+  var TYPOS = [['DELAWRE AV','Delaware Ave','14209'],['ELMWD AVE','Elmwood Ave','14222'],['HERTL AVE','Hertel Ave','14216'],['BAILY AV','Bailey Ave','14211'],['NIAGRA ST','Niagara St','14213'],['KENMOR AV','Kenmore Ave','14216'],['FILLMOR AVE','Fillmore Ave','14211'],['GENESE ST','Genesee St','14215'],['SYCAMOR ST','Sycamore St','14211'],['RICHMND AVE','Richmond Ave','14222']];
+  function snRows(){
+    var out = [];
+    for(var i = 0; i < 148; i++){
+      var r = { id:locId(), ext:extId(), state:null }, z;
+      if(i % 10 === 3){ var t = pick(TYPOS), hn = ri(8, 1900); r.addr = hn + ' ' + t[0]; z = t[2]; r.sugg = { line1:hn + ' ' + t[1], line2:'', city:'Buffalo', st:'NY', zip:t[2] }; }
+      else {
+        var s = pick(STREETS), k = i % 7;
+        r.addr = k === 0 ? 'LOT ' + ri(1, 40) + ' ' + pick(['SUNSET ACRES','CAZENOVIA PARK','RIVERSIDE ESTATES']) : k === 1 ? 'PO BOX ' + ri(100, 980) : k === 2 ? pick(['WATER TOWER','PUMP STATION ' + ri(1, 6)]) : k === 3 ? s[0].toUpperCase() + ' REAR' : k === 4 ? ri(1000, 6200) + ' CNTY RD ' + pick(['150','552','208']) : k === 5 ? ri(12, 2400) + ' ' + pick(['NY RTE 5','US RTE 62','NY RTE 33']) : 'UNIT ' + ri(1, 12) + ' ' + s[0].toUpperCase().replace(/ (AVE|ST|RD)$/, '');
+        z = s[1]; r.sugg = null;
+      }
+      r.city = 'Buffalo, NY ' + z; r.zip = z;
+      if(i >= 142){ r.applied = i % 2 ? 'ignored' : 'approved'; r.state = r.applied; r.appliedOn = 'Nov 18, 2026'; }
+      out.push(r);
+    }
+    return out.sort(function(a, b){ return (a.id * 11 % 17) - (b.id * 11 % 17) || a.id - b.id; });
+  }
 
-  var CHK = {
-    sn:{ key:'sn', name:'Street Name Validation', title:'Street Name Validation', short:'Street names', types:SN_TYPES, rows:snRows(),
-      intro:'We couldn’t read a street name from these addresses. Approve a suggestion to use it, edit the address yourself, or keep it as it is.',
-      noun:['address','addresses'], st:{ approved:'Approved', edited:'Edited', kept:'Kept as is', del:'Marked for deletion' },
-      tone:{ approved:'ok', edited:'brand', kept:'', del:'crit' }, approveVerb:'Approve', keepVerb:'Keep as is' },
-    yb:{ key:'yb', name:'Update Year Built', title:'Update Year Built', short:'Year built', types:YB_TYPES, rows:ybRows(),
-      intro:'Your year built doesn’t match the county’s tax parcel record. Accept the county’s year, enter the right one, or keep yours.',
-      noun:['location','locations'], st:{ approved:'Accepted', edited:'Edited', kept:'Kept current' },
-      tone:{ approved:'ok', edited:'brand', kept:'' }, approveVerb:'Accept', keepVerb:'Keep current' },
-    sc:{ key:'sc', name:'Schools and Childcare', title:'Schools and Childcare', short:'Schools & childcare', types:SC_TYPES, rows:scRows(),
-      intro:'These addresses match a school or licensed childcare provider. LCRI needs them classified correctly for your sampling plan and state list.',
-      noun:['match','matches'], st:{ approved:'Accepted', edited:'Changed' },
-      tone:{ approved:'ok', edited:'brand' }, approveVerb:'Accept', keepVerb:'' }
+  var DATA = { found:yearRows('found', 64, 4), newer:yearRows('newer', 58, 3), older:yearRows('older', 34, 2), mat:matRows(), sc:scRows(), sn:snRows() };
+  var BAN = 1986;
+
+  /* ---------- checks and their steps ---------- */
+  var CHECKS = {
+    sn:{ key:'sn', title:'Street Name Validation', noun:['address','addresses'],
+      steps:[{ key:'sn', name:'Review Addresses', banner:'These addresses couldn’t be validated. Approve a suggested address where we found one, edit the address yourself, ignore it, or delete the location if it isn’t a real service address.' }, { key:'review', name:'Review & Apply Changes' }] },
+    yb:{ key:'yb', title:'Update Year Built', noun:['location','locations'],
+      steps:[
+        { key:'found', name:'Year Found', banner:'The system identified missing property construction dates using external data sources. Populating these years establishes the baseline data needed for age-based material classifications.' },
+        { key:'newer', name:'Newer Year', banner:'Review records where external data indicates a newer build year than currently recorded. Accepting a suggestion will overwrite your current inventory year.' },
+        { key:'older', name:'Older Year', banner:'Review records where external data indicates an older build year than currently recorded. Accepting a suggestion will overwrite your current inventory year.' },
+        { key:'mat', name:'Material Suggestions', banner:'Based on the year built information in your inventory, these service lines can be classified as non-lead based on the year they were built. Accepting a suggestion updates each side that is unknown or not visually verified.' },
+        { key:'review', name:'Review & Apply Changes' }] },
+    sc:{ key:'sc', title:'Schools and Childcare', noun:['location','locations'],
+      steps:[{ key:'sc', name:'Review Matches', banner:'' }, { key:'review', name:'Review & Apply Changes' }] }
   };
   var ORDER = ['sn','yb','sc'];
-  CHK.sn.rows.forEach(function(r){ r.conf = SN_TYPES[r.type].conf; });
+  function stepKeys(ck){ return CHECKS[ck].steps.filter(function(s){ return s.key !== 'review'; }).map(function(s){ return s.key; }); }
+  function rowsOf(sk){ return DATA[sk]; }
+  function live(sk){ return rowsOf(sk).filter(function(r){ return !r.applied; }); }
+  function pend(sk){ return live(sk).filter(function(r){ return !r.state; }); }
+  function checkLive(ck){ return stepKeys(ck).reduce(function(a, k){ return a.concat(live(k)); }, []); }
+  function checkPend(ck){ return stepKeys(ck).reduce(function(a, k){ return a + pend(k).length; }, 0); }
+  function checkDecided(ck){ return checkLive(ck).filter(function(r){ return r.state; }).length; }
+  function okVerb(sk){ return sk === 'sn' ? 'approved' : 'accepted'; }
 
-  var S = { open:false, layout:'A', stick:{ sn:{}, yb:{}, sc:{} }, step:'sn', filter:{}, q:{}, type:{}, page:{}, sel:{}, edit:null, grpOpen:{}, grpAll:{}, focus:false, fIdx:0, applied:null };
-  ORDER.forEach(function(k){ S.filter[k] = 'pending'; S.q[k] = ''; S.type[k] = ''; S.page[k] = 1; S.sel[k] = {}; });
-  try { var savedLayout = localStorage.getItem('dqf.layout'); if(savedLayout === 'A' || savedLayout === 'B') S.layout = savedLayout; } catch(e){}
-
-  function live(c){ return c.rows.filter(function(r){ return !r.applied; }); }
-  function pend(c){ return live(c).filter(function(r){ return !r.state; }); }
-  function cnt(c, st){ return live(c).filter(function(r){ return r.state === st; }).length; }
-  function decided(c){ return live(c).filter(function(r){ return r.state; }).length; }
-  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
-  function nf(n){ return Number(n).toLocaleString('en-US'); }
-  function pl(c, n){ return n === 1 ? c.noun[0] : c.noun[1]; }
-
-  // the widget and the old checks read their pending counts from here
-  // the Data Quality widget only moves when decisions are applied, not while they're drafts
-  function syncWidget(){ window.dqfPending = appliedPending(); }
-  window.dqfPending = { sn: CHK.sn.rows.length, yb: CHK.yb.rows.length, sc: CHK.sc.rows.length };
-  function appliedPending(){ return { sn: CHK.sn.rows.filter(function(r){ return !r.applied; }).length, yb: CHK.yb.rows.filter(function(r){ return !r.applied; }).length, sc: CHK.sc.rows.filter(function(r){ return !r.applied; }).length }; }
+  // widget counts move only when decisions are applied
+  function appliedPending(){ return { sn:live('sn').length, yb:live('found').length + live('newer').length + live('older').length + live('mat').length, sc:live('sc').length }; }
+  window.dqfPending = appliedPending();
 
   /* ---------- icons ---------- */
   var I = {
     undo:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.2 3.6 2.6 6.2l2.6 2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.8 6.2h6.4a3.6 3.6 0 0 1 0 7.2H6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     back:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     next:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.4 8h9.2M8.8 4.2 12.6 8l-3.8 3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    chevR:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     more:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="3.4" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12.6" cy="8" r="1.3" fill="currentColor"/></svg>',
     check:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    search:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.4" stroke="currentColor" stroke-width="1.5"/><path d="m10.4 10.4 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
-    info:'<svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5" r=".9" fill="currentColor"/></svg>',
+    info:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5" r=".9" fill="currentColor"/></svg>',
+    infoL:'<svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5" r=".9" fill="currentColor"/></svg>',
+    warn:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2 14.4 13.4H1.6L8 2.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    ext:'<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.4H3.4v9.2h9.2V10M9.2 3.4h3.4v3.4M12.6 3.4 7.4 8.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     chat:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.6 4.2a1.6 1.6 0 0 1 1.6-1.6h7.6a1.6 1.6 0 0 1 1.6 1.6v5a1.6 1.6 0 0 1-1.6 1.6H7l-3 2.4v-2.4h-.2a1.6 1.6 0 0 1-1.2-1.6v-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
-    focus:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.6" y="3.4" width="10.8" height="9.2" rx="1.8" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 6.6h5.2M5.4 9.4h3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
-    list:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.6 4h7.6M5.6 8h7.6M5.6 12h7.6M2.8 4h.01M2.8 8h.01M2.8 12h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-    arrowBig:'<svg width="24" height="24" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    dig:'<svg width="28" height="28" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 13.4h12M4.4 13.4l2.2-6 2 3.2 1.6-2.4 1.6 5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.6 2.6 13 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
   };
 
   /* ---------- shell ---------- */
   var root = document.createElement('div');
   root.className = 'dqf'; root.id = 'dqFunnel'; root.hidden = true;
-  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Data quality review');
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Data quality check');
   document.body.appendChild(root);
   var menu = document.createElement('div'); menu.className = 'dqf-menu'; menu.hidden = true; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
   var modal = document.createElement('div'); modal.className = 'dqf-modal-bg'; modal.hidden = true; document.body.appendChild(modal);
   var snack = document.createElement('div'); snack.className = 'dqf-snack'; snack.setAttribute('role', 'status'); document.body.appendChild(snack);
+
+  var S = { check:'yb', step:0, tab:{}, page:{}, rvPage:{}, edit:null, phase:'review', applied:null, trackerOpen:false };
 
   function logoSvg(){
     var l = document.querySelector('.brand-full');
@@ -15880,482 +16069,435 @@ function pwGateToggleVisibility(){
     var c = l.cloneNode(true); c.setAttribute('class', 'dqf-logo'); c.removeAttribute('width'); c.removeAttribute('height');
     return c.outerHTML;
   }
-  function stepSub(k){
-    var c = CHK[k], p = pend(c).length, d = decided(c);
-    if(!live(c).length) return 'Done';
-    if(!p) return 'All reviewed';
-    return nf(p) + ' to review' + (d ? ' · ' + nf(d) + ' done' : '');
-  }
+  function checkTitle(ck){ return ck === 'sc' && window.dqfNoChildcareSource ? 'Schools' : CHECKS[ck].title; }
   function railHtml(){
-    var steps = ORDER.map(function(k, i){
-      var c = CHK[k], done = !pend(c).length;
-      return '<li><button type="button" class="dqf-step' + (done ? ' is-done' : '') + '" data-step="' + k + '"' + (S.step === k ? ' aria-current="step"' : '') + '><span class="dqf-step-n">' + (done ? I.check : (i + 1)) + '</span><span class="dqf-step-t"><b>' + c.title + '</b><span>' + stepSub(k) + '</span></span></button></li>';
-    }).join('');
-    steps += '<li><button type="button" class="dqf-step" data-step="review"' + (S.step === 'review' || S.step === 'done' ? ' aria-current="step"' : '') + '><span class="dqf-step-n">4</span><span class="dqf-step-t"><b>Review &amp; apply</b><span>' + nf(ORDER.reduce(function(a, k){ return a + decided(CHK[k]); }, 0)) + ' changes ready</span></span></button></li>';
-    return logoSvg()
+    if(S.phase === 'choose') return logoSvg()
       + '<button type="button" class="dqf-back" data-a="close">' + I.back + 'Back to Inventory</button>'
-      + '<div class="dqf-ov">Data quality review</div><ol class="dqf-steps">' + steps + '</ol>'
+      + '<div class="dqf-ov">Data quality checks</div><p class="dqf-rail-note">Pick a check to start. Each one is its own short review, and you can come back for the others any time.</p>'
       + '<div class="dqf-rail-foot"><small>Checks last ran ' + (typeof dqLastRun === 'function' ? dqLastRun() : 'today') + '. Nothing changes in your inventory until you apply.</small>'
       + '<button type="button" class="dqf-help" data-a="help">' + I.chat + 'Talk to an expert</button></div>';
-  }
-  function headHtml(ov, title, desc){
-    return '<div class="dqf-head"><div><div class="dqf-head-ov">' + ov + '</div><h1>' + title + '</h1><p>' + desc + '</p></div></div>';
-  }
-
-  /* ---------- shared pieces ---------- */
-  function filtered(c){
-    var f = S.filter[c.key], q = S.q[c.key].toLowerCase(), t = S.type[c.key];
-    return live(c).filter(function(r){
-      if(f === 'pending' && r.state && !S.stick[c.key][r.id]) return false;
-      if(f !== 'pending' && f !== 'all' && r.state !== f) return false;
-      if(t && r.type !== t) return false;
-      if(q){ var hay = (r.addr + ' ' + r.city + ' ' + r.id + ' ' + (r.sugg || '') + ' ' + (r.name || '')).toLowerCase(); if(hay.indexOf(q) < 0) return false; }
-      return true;
-    });
-  }
-  function chipsHtml(c){
-    var defs = [['pending','To review', pend(c).length, '#A86000']];
-    Object.keys(c.st).forEach(function(k){ defs.push([k, c.st[k], cnt(c, k), k === 'approved' ? '#007F4A' : k === 'del' ? '#D70049' : k === 'edited' ? '#294088' : '#676B75']); });
-    defs.push(['all','All', live(c).length, null]);
-    return '<div class="dqf-chips" role="group" aria-label="Show">' + defs.map(function(d){
-      return '<button type="button" class="dqf-chip" data-filter="' + d[0] + '" aria-pressed="' + (S.filter[c.key] === d[0]) + '">' + (d[3] ? '<i style="background:' + d[3] + '"></i>' : '') + d[1] + ' <b>' + nf(d[2]) + '</b></button>';
-    }).join('') + '</div>';
-  }
-  function edgeHtml(c){
-    var p = pend(c).length;
-    var bulkable = pend(c).filter(canApprove).length;
-    return '<div class="dqf-card dqf-edge"><span class="dqf-edge-ico">' + I.info + '</span><div><b>' + nf(p) + ' ' + pl(c, p) + ' to review' + (bulkable ? ' · ' + nf(bulkable) + ' have a suggestion ready' : '') + '</b><span>' + c.intro + ' You don’t have to finish in one sitting. Your decisions are saved here until you apply them on the last step.</span></div></div>';
-  }
-  function canApprove(r){ return r.sugg !== '' ; }
-  function locCell(c, r){
-    return '<div class="dqf-loc"><button type="button" data-dqopen="' + r.id + '" title="Open this location">' + esc(c.key === 'sn' ? r.addr : r.addr) + '</button><small>' + esc(r.city) + ' · Location ' + r.id + '</small></div>';
-  }
-  function stateTag(c, r){ return '<span class="dqf-tag ' + (c.tone[r.state] || '') + '"><i></i>' + c.st[r.state] + '</span>'; }
-  function primaryLabel(c, r){
-    if(c.key === 'sn') return r.sugg ? 'Approve' : 'Edit address';
-    if(c.key === 'yb') return 'Accept suggestion';
-    return 'Accept';
-  }
-  function primaryAct(c, r){ return (c.key === 'sn' && !r.sugg) ? 'edit' : 'approve'; }
-  function menuItems(c, r){
-    /* Only actions NOT already shown on the row. */
-    var items = [];
-    if(c.key === 'sn'){
-      if(r.sugg) items.push(['keep','Keep as is','Leave the address unchanged']);
-      if(items.length) items.push(['-']);
-      items.push(['del','Delete location','Not a real service address', true]);
-    } else if(c.key === 'yb'){
-      items.push(['keep','Keep current year', r.cur ? 'Keep ' + r.cur : 'Leave it blank']);
-    }
-    return items;
-  }
-
-  /* ---------- layout A: review table ---------- */
-  var PER = 25;
-  function issueCell(c, r){
-    var why = '';
-    if(c.key === 'sn') return '<div class="dqf-issue">' + why + (r.sugg && r.state !== 'edited'
-      ? '<span class="dqf-tag' + (r.conf === 'High' ? ' ok' : r.conf === 'Medium' ? ' warn' : '') + '" title="How sure we are about this suggestion">' + r.conf + '</span>'
-      : r.state === 'edited' ? '<span class="dqf-muted">Entered by you</span>' : '<span class="dqf-tag warn">No suggestion</span>') + '</div>';
-    if(c.key === 'yb') return '<div class="dqf-issue">' + why + '<span style="font-size:14px">' + esc(r.source) + '</span><small>Parcel ' + r.parcel + '</small></div>';
-    return '<div class="dqf-issue"><b style="font-size:14px;font-weight:600">' + esc(r.name) + '</b><small>' + SC_TYPES[r.type].label + ' · ' + esc(r.source) + '</small></div>';
-  }
-  function changeCell(c, r){
-    if(c.key === 'sn'){
-      var to = r.state === 'edited' ? r.editVal : r.sugg;
-      return to ? '<div class="dqf-diff"><span class="dqf-sugg">' + esc(to) + '</span></div>' : '<span class="dqf-none">Needs an edit</span>';
-    }
-    if(c.key === 'yb'){
-      var y = r.state === 'edited' ? r.editVal : r.found;
-      return '<div class="dqf-diff"><span class="dqf-old num">' + (r.cur || 'Blank') + '</span><span class="dqf-arrow">→</span><span class="dqf-sugg num">' + y + '</span>'
-        + (ybImpact(r) ? '<span class="dqf-tag ok" title="Built after New York’s 1986 lead ban, so the service line can be classified Non-Lead without digging.">Line can move to Non-Lead</span>' : '') + '</div>';
-    }
-    var to2 = r.state === 'edited' ? r.editVal : r.prop;
-    return '<div class="dqf-diff stack"><span class="dqf-sugg">' + esc(to2) + '</span><span class="dqf-was">Currently <span class="dqf-old">' + esc(r.cur === '—' ? 'Not classified' : r.cur) + '</span></span>'
-      + (r.conf === 'Medium' ? '<span class="dqf-tag warn" title="The name or address only partly matched">Medium match</span>' : '') + '</div>';
-  }
-  function actCell(c, r){
-    if(r.state) return '<div class="dqf-state">' + stateTag(c, r) + '<button type="button" class="b b-t b-sm" data-undo="' + r.id + '" aria-label="Undo decision for ' + esc(r.addr) + '">' + I.undo + 'Undo</button></div>';
-    var pa = primaryAct(c, r), mi = menuItems(c, r);
-    var second = c.key === 'sn' ? (r.sugg ? ['edit','Edit'] : ['keep','Keep as is']) : c.key === 'yb' ? ['edit','Edit year'] : ['edit','Change classification'];
-    return '<div class="dqf-act">'
-      + (mi.length ? '<button type="button" class="b b-t b-sm b-i" data-menu="' + r.id + '" aria-label="More actions for ' + esc(r.addr) + '" aria-haspopup="menu">' + I.more + '</button>' : '')
-      + '<button type="button" class="b b-t b-sm" data-do="' + second[0] + '" data-id="' + r.id + '">' + second[1] + '</button>'
-      + '<button type="button" class="b b-s b-sm" data-do="' + pa + '" data-id="' + r.id + '">' + primaryLabel(c, r) + '</button></div>';
-  }
-  function editorRow(c, r, cols){
-    var html = '';
-    if(c.key === 'sn'){
-      var v = r.draft || { line:r.sugg || r.addr, city:'Buffalo', st:'NY', zip:r.zip };
-      html = '<div class="dqf-editor"><div class="dqf-field' + (r.err ? ' err' : '') + '"><label for="dqfE1">Street address</label><input id="dqfE1" data-ef="line" value="' + esc(v.line) + '" placeholder="e.g. 1112 Bailey Ave">' + (r.err ? '<span class="err-msg">Enter a house number and street, like 1112 Bailey Ave.</span>' : '') + '</div>'
-        + '<div class="dqf-field"><label for="dqfE2">City</label><input id="dqfE2" data-ef="city" value="' + esc(v.city) + '"></div>'
-        + '<div class="dqf-field"><label for="dqfE3">State</label><input id="dqfE3" data-ef="st" maxlength="2" value="' + esc(v.st) + '"></div>'
-        + '<div class="dqf-field"><label for="dqfE4">ZIP</label><input id="dqfE4" data-ef="zip" value="' + esc(v.zip) + '"></div>'
-        + '<div class="dqf-editor-acts"><button type="button" class="b b-t b-sm" data-ecancel="' + r.id + '">Cancel</button><button type="button" class="b b-p b-sm" data-esave="' + r.id + '">Save address</button></div>'
-        + '<div class="dqf-editor-help">On file: <b>' + esc(r.addr) + '</b>' + (r.sugg ? ' · <button type="button" class="dqf-linkbtn" data-euse="' + r.id + '">Use suggestion: ' + esc(r.sugg) + '</button>' : '') + '</div></div>';
-    } else if(c.key === 'yb'){
-      html = '<div class="dqf-editor yb"><div class="dqf-field' + (r.err ? ' err' : '') + '"><label for="dqfE1">Year built</label><input id="dqfE1" data-ef="year" inputmode="numeric" maxlength="4" value="' + esc(r.draftY || r.found) + '">' + (r.err ? '<span class="err-msg">Enter a year from 1800 to 2026.</span>' : '') + '</div>'
-        + '<div class="dqf-editor-acts"><button type="button" class="b b-t b-sm" data-ecancel="' + r.id + '">Cancel</button><button type="button" class="b b-p b-sm" data-esave="' + r.id + '">Save year</button></div>'
-        + '<div class="dqf-editor-help">Yours: <b>' + (r.cur || 'Blank') + '</b> · County: <b>' + r.found + '</b></div></div>';
-    } else {
-      html = '<div class="dqf-editor sc"><div class="dqf-field"><label for="dqfE1">Property classification</label><select id="dqfE1" data-ef="cls">' + SC_CLASSES.map(function(o){ return '<option' + (o === (r.draftC || r.prop) ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></div>'
-        + '<div class="dqf-editor-acts"><button type="button" class="b b-t b-sm" data-ecancel="' + r.id + '">Cancel</button><button type="button" class="b b-p b-sm" data-esave="' + r.id + '">Save classification</button></div></div>';
-    }
-    return '<tr class="dqf-edit"><td></td><td colspan="' + (cols - 1) + '">' + html + '</td></tr>';
-  }
-  function catRows(c, k){ return live(c).filter(function(r){ return r.type === k; }); }
-  function catOpen(c, k){
-    var gk = c.key + ':' + k;
-    if(S.grpOpen[gk] != null) return S.grpOpen[gk];
-    var first = Object.keys(c.types).filter(function(t){ return catRows(c, t).some(function(r){ return !r.state; }); })[0];
-    Object.keys(c.types).forEach(function(t){ if(S.grpOpen[c.key + ':' + t] == null) S.grpOpen[c.key + ':' + t] = t === first; });
-    return S.grpOpen[gk];
-  }
-  function catTable(c, k){
-    var gk = c.key + ':' + k, rows = catRows(c, k); if(!rows.length) return '';
-    var open = catOpen(c, k), sel = S.sel[c.key];
-    var per = PER, pages = Math.max(1, Math.ceil(rows.length / per));
-    var pg = Math.min(S.page[gk] || 1, pages), from = (pg - 1) * per, view = rows.slice(from, from + per);
-    var pendR = rows.filter(function(r){ return !r.state; }), doneR = rows.filter(function(r){ return r.state; });
-    var selR = rows.filter(function(r){ return sel[r.id]; }), selP = selR.filter(function(r){ return !r.state; }), selD = selR.filter(function(r){ return r.state; });
-    var conf = c.key === 'sn' && SN_TYPES[k].conf ? '<span class="dqf-tag' + (SN_TYPES[k].conf === 'High' ? ' ok' : SN_TYPES[k].conf === 'Medium' ? ' warn' : '') + '">' + SN_TYPES[k].conf + ' confidence</span>' : '';
-    var h = '<section class="dqf-card dqf-cat' + (open ? ' is-open' : '') + '" aria-label="' + esc(c.types[k].label) + '">'
-      + '<div class="dqf-tb dqf-cat-h"><button type="button" class="dqf-gh-tog" data-grp="' + gk + '" aria-expanded="' + open + '"><span class="dqf-grp-chev">' + I.chevR + '</span>'
-      + '<span class="dqf-grp-t"><b><span class="dqf-cat-title">' + c.types[k].label + '</span><span class="dqf-tag num">' + nf(rows.length) + '</span>' + conf + '</b><span>' + c.types[k].why + '</span></span></button>'
-      + '<div class="dqf-grp-meter"><small class="num">' + (pendR.length ? nf(doneR.length) + ' of ' + nf(rows.length) + ' decided' : 'All decided') + '</small><span class="dqf-bar"><i style="width:' + Math.round(doneR.length / rows.length * 100) + '%"></i></span></div></div>';
-    if(!open) return h + '</section>';
-    var G = ' data-g="' + k + '"';
-    if(selR.length){
-      var apN = selP.filter(canApprove).length;
-      h += '<div class="dqf-bulk is-sel"><b class="num">' + nf(selR.length) + ' selected</b>'
-        + (selR.length < rows.length ? '<button type="button" class="dqf-linkbtn" data-selall="1"' + G + '>Select all ' + nf(rows.length) + '</button>' : '')
-        + '<button type="button" class="dqf-linkbtn" data-selclear="1"' + G + '>Clear</button><span class="dqf-tb-sp"></span>'
-        + (selD.length ? '<button type="button" class="b b-t b-sm" data-bulkundo="sel"' + G + '>' + I.undo + 'Undo ' + nf(selD.length) + ' decision' + (selD.length === 1 ? '' : 's') + '</button>' : '')
-        + (selP.length && c.keepVerb ? '<button type="button" class="b b-t b-sm" data-bulk="keep"' + G + '>' + c.keepVerb + ' (' + nf(selP.length) + ')</button>' : '')
-        + (selP.length ? '<button type="button" class="b b-s b-sm" data-bulk="approve"' + G + (apN ? '' : ' disabled title="None of the selected rows have a suggestion"') + '>' + c.approveVerb + ' suggestions (' + nf(apN) + ')</button>' : '') + '</div>';
-    } else {
-      var vAp = pendR.filter(canApprove).length;
-      h += '<div class="dqf-bulk"><span class="dqf-bulk-l">' + (pendR.length ? 'Select rows to act on a few, or act on all of this category at once.' : 'Everything in this category has a decision. You can still undo any of them.') + '</span><span class="dqf-tb-sp"></span>'
-        + (doneR.length ? '<button type="button" class="b b-t b-sm" data-bulkundo="view"' + G + '>' + I.undo + 'Undo all (' + nf(doneR.length) + ')</button>' : '')
-        + (pendR.length && c.keepVerb ? '<button type="button" class="b b-t b-sm" data-bulk="keep" data-scope="view"' + G + '>' + c.keepVerb + ' (' + nf(pendR.length) + ')</button>' : '')
-        + (pendR.length ? '<button type="button" class="b b-s b-sm" data-bulk="approve" data-scope="view"' + G + (vAp ? '' : ' disabled title="Nothing in this category has a suggestion"') + '>' + c.approveVerb + ' suggestions (' + nf(vAp) + ')</button>' : '') + '</div>';
-    }
-    var heads = { sn:['Address on file','Confidence','Suggested address'], yb:['Location','Source','Year built'], sc:['Location','Facility','Classification'] }[c.key];
-    var allOn = view.every(function(r){ return sel[r.id]; });
-    h += '<div class="dqf-tbl-wrap"><table class="dqf-tbl t-' + c.key + '"><thead><tr><th class="c-cb"><label class="dqf-cb" title="Select this page"><input type="checkbox" data-cbpage="1"' + G + (allOn ? ' checked' : '') + ' aria-label="Select all on this page"></label></th>'
-      + heads.map(function(x){ return '<th>' + x + '</th>'; }).join('') + '<th style="text-align:right">Decision</th></tr></thead><tbody>';
-    view.forEach(function(r){
-      h += '<tr class="' + (sel[r.id] ? 'is-sel ' : '') + (r.state ? 'is-done is-' + r.state : '') + '"><td class="c-cb"><label class="dqf-cb"><input type="checkbox" data-cb="' + r.id + '"' + (sel[r.id] ? ' checked' : '') + ' aria-label="Select ' + esc(r.addr) + '"></label></td>'
-        + '<td class="c-loc">' + locCell(c, r) + '</td><td class="c-why">' + issueCell(c, r) + '</td><td class="c-chg">' + changeCell(c, r) + '</td><td class="c-act">' + actCell(c, r) + '</td></tr>';
-      if(S.edit === c.key + ':' + r.id) h += editorRow(c, r, 5);
-    });
-    h += '</tbody></table></div>';
-    if(pages > 1) h += '<div class="dqf-pager"><span class="num">Showing <b>' + nf(from + 1) + '–' + nf(Math.min(from + per, rows.length)) + '</b> of <b>' + nf(rows.length) + '</b></span>'
-      + '<div class="dqf-pg"><button type="button" class="b b-s b-sm" data-pg="-1"' + G + (pg <= 1 ? ' disabled' : '') + '>Previous</button><span class="num">Page ' + pg + ' of ' + pages + '</span><button type="button" class="b b-s b-sm" data-pg="1"' + G + (pg >= pages ? ' disabled' : '') + '>Next</button></div></div>';
-    return h + '</section>';
-  }
-  function bodyA(c){
-    var note = c.key === 'sc'
-      ? '<div class="dqf-card dqf-edge"><span class="dqf-edge-ico">' + I.info + '</span><div><b>These matches come from the records we have</b><span>We compare your addresses with state education and childcare licensing records. Review your own records and local listings too, so your LCRI sampling plan includes every school and childcare site you serve.</span></div></div>'
-      : '';
-    return note + '<div class="dqf-cats">' + Object.keys(c.types).map(function(k){ return catTable(c, k); }).join('') + '</div>';
-  }
-
-  /* ---------- review + done ---------- */
-  var ST_COL = { approved:'var(--ok)', edited:'var(--brand)', kept:'#8A909B', del:'var(--crit)' };
-  function changeLine(c, r){
-    var from, to, note = '';
-    if(c.key === 'sn'){
-      from = esc(r.addr);
-      to = r.state === 'approved' ? esc(r.sugg) : r.state === 'edited' ? esc(r.editVal) : r.state === 'del' ? '<span class="crit">Delete location</span>' : '<span class="muted">No change</span>';
-    } else if(c.key === 'yb'){
-      from = esc(r.addr) + ' <span class="muted num">· ' + (r.cur || 'Blank') + '</span>';
-      to = r.state === 'kept' ? '<span class="muted">Keeps ' + (r.cur || 'blank') + '</span>' : '<span class="num">' + (r.state === 'edited' ? r.editVal : r.found) + '</span>';
-      if(r.state !== 'kept' && ybImpact(r)) note = '<span class="dqf-tag ok">Can move to Non-Lead</span>';
-    } else {
-      from = esc(r.addr) + ' <span class="muted">· ' + esc(r.cur === '—' ? 'Not classified' : r.cur) + '</span>';
-      to = esc(r.state === 'edited' ? r.editVal : r.prop);
-    }
-    return '<li><span class="dqf-rv-dot" style="background:' + ST_COL[r.state] + '"></span><span class="dqf-rv-from">' + from + '</span><span class="dqf-arrow">→</span><b class="dqf-rv-to">' + to + '</b>' + note + '<span class="dqf-rv-st">' + c.st[r.state] + '</span></li>';
-  }
-  function bodyReview(){
-    var total = 0, totalRows = 0;
-    var cards = ORDER.map(function(k){
-      var c = CHK[k], all = live(c), d = decided(c), p = pend(c).length; total += d; totalRows += all.length;
-      var states = Object.keys(c.st);
-      var seg = states.map(function(s2){ var n = cnt(c, s2); return n ? '<i style="width:' + (n / all.length * 100) + '%;background:' + ST_COL[s2] + '" title="' + c.st[s2] + ': ' + nf(n) + '"></i>' : ''; }).join('');
-      var stats = states.map(function(s2){ var n = cnt(c, s2); return '<div class="dqf-rv-stat' + (n ? '' : ' is-zero') + '"><span><i style="background:' + ST_COL[s2] + '"></i>' + c.st[s2] + '</span><b class="num">' + nf(n) + '</b></div>'; }).join('')
-        + '<div class="dqf-rv-stat is-left"><span><i style="background:#A86000"></i>Still to review</span><b class="num">' + nf(p) + '</b></div>';
-      var cats = Object.keys(c.types).map(function(t){
-        var rr = all.filter(function(r){ return r.type === t; }); if(!rr.length) return '';
-        var dd = rr.filter(function(r){ return r.state; }).length, ch = rr.filter(function(r){ return r.state && r.state !== 'kept'; }).length;
-        return '<tr><td>' + c.types[t].label + '</td><td class="num">' + nf(dd) + ' / ' + nf(rr.length) + '<span class="dqf-bar"><i style="width:' + Math.round(dd / rr.length * 100) + '%"></i></span></td><td class="num">' + (ch ? nf(ch) : '<span class="muted">0</span>') + '</td><td class="num">' + (rr.length - dd ? nf(rr.length - dd) : '<span class="ok">Done</span>') + '</td></tr>';
-      }).join('');
-      var changes = all.filter(function(r){ return r.state; });
-      var list = changes.length
-        ? '<ul class="dqf-rv-list">' + changes.slice(0, 6).map(function(r){ return changeLine(c, r); }).join('') + '</ul>' + (changes.length > 6 ? '<button type="button" class="dqf-linkbtn" data-step="' + k + '">and ' + nf(changes.length - 6) + ' more decisions ' + I.chevR + '</button>' : '')
-        : '<div class="dqf-rv-empty">No decisions yet. Nothing in this check will change.</div>';
-      var impact = [];
-      if(k === 'yb'){ var nl = all.filter(function(r){ return r.state && r.state !== 'kept' && ybImpact(r); }).length; if(nl) impact.push('<span class="dqf-tag ok">' + nf(nl) + ' service line' + (nl === 1 ? '' : 's') + ' can move to Non-Lead</span>'); }
-      if(k === 'sn'){ var dl = cnt(c, 'del'); if(dl) impact.push('<span class="dqf-tag crit">' + nf(dl) + ' location' + (dl === 1 ? '' : 's') + ' will be deleted</span>'); }
-      if(k === 'sc'){ var sc1 = all.filter(function(r){ return r.state; }).length; if(sc1) impact.push('<span class="dqf-tag brand">' + nf(sc1) + ' site' + (sc1 === 1 ? '' : 's') + ' added to your LCRI school &amp; childcare list</span>'); }
-      return '<section class="dqf-card dqf-rv">'
-        + '<div class="dqf-rv-h"><div><h2>' + c.title + (p ? '<span class="dqf-tag warn"><i></i>' + nf(p) + ' left to review</span>' : '<span class="dqf-tag ok"><i></i>All reviewed</span>') + '</h2><span>' + nf(d) + ' of ' + nf(all.length) + ' decided · ' + nf(d - cnt(c, 'kept')) + ' will change your inventory</span></div>'
-        + '<span class="dqf-tb-sp"></span><button type="button" class="b b-s b-sm" data-step="' + k + '">' + (p ? 'Keep reviewing' : 'Change decisions') + I.chevR + '</button></div>'
-        + '<div class="dqf-rv-sum"><div class="dqf-rv-stats" style="--n:' + (states.length + 1) + '">' + stats + '</div><span class="dqf-rv-seg" aria-label="Decision breakdown">' + seg + '</span>'
-        + (impact.length ? '<div class="dqf-rv-impact">' + impact.join('') + '</div>' : '') + '</div>'
-        + '<div class="dqf-rv-b"><div class="dqf-rv-l"><table class="dqf-rv-cats"><thead><tr><th>Category</th><th>Decided</th><th>Changes</th><th>Left</th></tr></thead><tbody>' + cats + '</tbody></table></div>'
-        + '<div class="dqf-rv-r"><h3>What will change</h3>' + list + '</div></div></section>';
+    var c = CHECKS[S.check];
+    var steps = c.steps.map(function(st, i){
+      var isRev = st.key === 'review', p = isRev ? 0 : pend(st.key).length, n = isRev ? 0 : live(st.key).length;
+      var done = !isRev && n > 0 && !p, cur = i === S.step;
+      var sub = isRev ? (checkDecided(S.check) ? plural(checkDecided(S.check), 'change', 'changes') + ' ready' : 'Nothing to apply yet') : !n ? 'Nothing to review' : p ? nf(p) + ' to review' : 'All decided';
+      return '<li><button type="button" class="dqf-step' + (done ? ' is-done' : '') + '" data-gostep="' + i + '"' + (cur ? ' aria-current="step"' : '') + (S.phase !== 'review' ? ' disabled' : '') + '><span class="dqf-step-n">' + (done ? I.check : (i + 1)) + '</span><span class="dqf-step-t"><b>' + st.name + '</b><span>' + sub + '</span></span></button></li>';
     }).join('');
-    var left = ORDER.reduce(function(a, k){ return a + pend(CHK[k]).length; }, 0);
-    return '<div class="dqf-card dqf-edge"><span class="dqf-edge-ico">' + I.info + '</span><div><b>' + (total ? nf(total) + ' decisions are ready to apply' : 'No decisions yet') + '</b><span>' + (total ? 'Applying updates these locations in your inventory and adds each change to the record’s history. ' : '') + (left ? nf(left) + ' of ' + nf(totalRows) + ' records are still to review. They stay flagged, and you can come back to them any time.' : 'Everything is reviewed.') + '</span></div></div>'
-      + '<div class="dqf-rev">' + cards + '</div>';
+    return logoSvg()
+      + '<button type="button" class="dqf-back" data-a="close">' + I.back + 'Back to Inventory</button>'
+      + '<button type="button" class="dqf-allchecks" data-a="choose"><span class="dqf-allchecks-ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.4" y="2.4" width="4.6" height="4.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="2.4" width="4.6" height="4.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="2.4" y="9" width="4.6" height="4.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="4.6" height="4.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="dqf-allchecks-t"><b>All data quality checks</b><small>Switch to another check</small></span></button>'
+      + '<div class="dqf-ov">' + esc(checkTitle(S.check)) + '</div><ol class="dqf-steps">' + steps + '</ol>'
+      + '<div class="dqf-rail-foot"><small>Check last ran ' + (typeof dqLastRun === 'function' ? dqLastRun() : 'today') + '. Nothing changes in your inventory until you apply.</small>'
+      + '<button type="button" class="dqf-help" data-a="help">' + I.chat + 'Talk to an expert</button></div>';
+  }
+  // overall tracker, separate from the step rail
+  function trackerHtml(){
+    var items = ORDER.map(function(ck){
+      var p = checkPend(ck), d = checkDecided(ck), n = checkLive(ck).length;
+      var st = !n ? '<span class="dqf-tag ok"><i></i>Done</span>' : d && !p ? '<span class="dqf-tag brand"><i></i>Ready to apply</span>' : '<span class="dqf-tag warn"><i></i>' + nf(p) + ' left</span>';
+      return '<button type="button" class="dqf-trk-item' + (ck === S.check ? ' is-on' : '') + '" data-check="' + ck + '"' + (ck === S.check ? ' aria-current="true"' : '') + '><span class="dqf-trk-name">' + esc(checkTitle(ck)) + '</span>' + st + '</button>';
+    }).join('');
+    var left = ORDER.filter(function(ck){ return checkLive(ck).length; }).length;
+    return '<nav class="dqf-trk" aria-label="All data quality checks"><span class="dqf-trk-l"><b>Data quality checks</b><span>' + (left ? left + ' of 3 need attention' : 'All checks done') + '</span></span><div class="dqf-trk-list">' + items + '</div></nav>';
+  }
+
+  /* ---------- shared cells ---------- */
+  function addrCell(r, opts){
+    opts = opts || {};
+    return '<div class="dqf-addr"><b>' + esc(r.addr) + '</b><span>' + esc(r.city) + ' · <button type="button" class="dqf-idlink" data-dqopen="' + r.id + '" title="Open location ' + r.id + '">' + r.id + '</button></span>'
+      + (opts.details === false ? '' : '<button type="button" class="dqf-vld" data-dqopen="' + r.id + '">View location details ' + I.ext + '</button>') + '</div>';
+  }
+  function tip(text){ return '<span class="dqf-tip" tabindex="0" role="img" aria-label="' + esc(text) + '" data-tip="' + esc(text) + '">' + I.info + '</span>'; }
+  function decidedCell(sk, r){
+    var lbl = r.state === 'accepted' ? I.check + 'Accepted' : r.state === 'approved' ? I.check + 'Approved' : r.state === 'edited' ? I.check + 'Edited' : r.state === 'del' ? 'Marked for deletion' : 'Ignored';
+    var cls = r.state === 'ignored' ? 'is-ign' : r.state === 'del' ? 'is-del' : 'is-ok';
+    if(r.applied) return '<div class="dqf-decided"><span class="dqf-dec-lbl ' + cls + '">' + lbl + '</span><small>' + (r.applied === 'ignored' ? 'Ignored' : 'Updated') + ' ' + r.appliedOn + '</small></div>';
+    return '<div class="dqf-decided"><span class="dqf-dec-lbl ' + cls + '">' + lbl + '</span><button type="button" class="dqf-undo" data-undo="' + r.id + '">' + I.undo + 'Undo</button></div>';
+  }
+  function yrBadge(kind){ var m = { found:['New','brand'], newer:['Newer','ok'], older:['Older','warn'] }[kind]; return '<span class="dqf-tag ' + m[1] + '">' + m[0] + '</span>'; }
+
+  /* ---------- review tables per step ---------- */
+  var PER = 25;
+  function tabsHtml(sk){
+    var t = S.tab[sk] || 'todo', all = rowsOf(sk);
+    var ign = all.filter(function(r){ return r.applied === 'ignored'; }).length, upd = all.filter(function(r){ return r.applied && r.applied !== 'ignored'; }).length;
+    var defs = [['todo','To review', pend(sk).length], ['ignored','Ignored', ign], ['updated','Previously updated', upd]];
+    return '<div class="dqf-tabs" role="tablist">' + defs.map(function(d){ return '<button type="button" role="tab" class="dqf-tab" data-tab="' + d[0] + '" aria-selected="' + (t === d[0]) + '">' + d[1] + ' <span class="num">' + nf(d[2]) + '</span></button>'; }).join('') + '</div>';
+  }
+  function viewRows(sk){
+    var t = S.tab[sk] || 'todo';
+    return rowsOf(sk).filter(function(r){ return t === 'todo' ? !r.applied : t === 'ignored' ? r.applied === 'ignored' : (r.applied && r.applied !== 'ignored'); });
+  }
+  function pagerHtml(key, total){
+    var pages = Math.max(1, Math.ceil(total / PER)), pg = Math.min(S.page[key] || 1, pages); S.page[key] = pg;
+    if(pages < 2) return '';
+    return '<div class="dqf-pager"><span class="num">Showing <b>' + nf((pg - 1) * PER + 1) + '–' + nf(Math.min(pg * PER, total)) + '</b> of <b>' + nf(total) + '</b></span><div class="dqf-pg"><button type="button" class="b b-s b-sm" data-pg="-1"' + (pg <= 1 ? ' disabled' : '') + '>Previous</button><span class="num">Page ' + pg + ' of ' + pages + '</span><button type="button" class="b b-s b-sm" data-pg="1"' + (pg >= pages ? ' disabled' : '') + '>Next</button></div></div>';
+  }
+  function pageSlice(key, rows){ var pg = S.page[key] || 1; return rows.slice((pg - 1) * PER, pg * PER); }
+  function bulkHtml(sk){
+    if((S.tab[sk] || 'todo') !== 'todo') return '<div class="dqf-bulk"><span class="dqf-bulk-l">' + ((S.tab[sk] === 'ignored') ? 'Ignored records stay out of this check unless their source data changes.' : 'These updates were applied to your inventory in an earlier review.') + '</span></div>';
+    var p = pend(sk), dec = live(sk).filter(function(r){ return r.state; });
+    var acc = sk === 'mat' ? p.filter(function(r){ return !r.lead; }) : sk === 'sn' ? p.filter(function(r){ return r.sugg; }) : p;
+    var accLbl = sk === 'sn' ? 'Approve All' : 'Accept All';
+    var note = sk === 'mat' && p.some(function(r){ return r.lead; }) ? 'Lines recorded as Lead are left out of Accept All. Review them one at a time.' : sk === 'sn' && !acc.length && p.length ? 'None of these addresses have a suggestion. Edit, ignore or delete them one at a time.' : p.length ? 'Decide one at a time, or act on everything in this step at once.' : 'Everything in this step has a decision. You can still undo any of them.';
+    return '<div class="dqf-bulk"><span class="dqf-bulk-l">' + note + '</span><span class="dqf-tb-sp"></span>'
+      + (dec.length ? '<button type="button" class="b b-t b-sm" data-bulkundo="1">' + I.undo + 'Undo all (' + nf(dec.length) + ')</button>' : '')
+      + (p.length ? '<button type="button" class="b b-t b-sm" data-bulk="ignore">Ignore All (' + nf(p.length) + ')</button>' : '')
+      + (acc.length ? '<button type="button" class="b b-s b-sm" data-bulk="accept">' + accLbl + ' (' + nf(acc.length) + ')</button>' : '') + '</div>';
+  }
+  function actButtons(sk, r){
+    if(r.state) return decidedCell(sk, r);
+    if(sk === 'sn'){
+      return '<div class="dqf-act"><button type="button" class="b b-t b-sm b-i" data-menu="' + r.id + '" aria-label="More actions for ' + esc(r.addr) + '" aria-haspopup="menu">' + I.more + '</button>'
+        + '<button type="button" class="dqf-linkbtn" data-do="ignore" data-id="' + r.id + '">Ignore</button>'
+        + '<button type="button" class="b ' + (r.sugg ? 'b-t' : 'b-s') + ' b-sm" data-do="edit" data-id="' + r.id + '">Edit</button>'
+        + (r.sugg ? '<button type="button" class="b b-s b-sm" data-do="accept" data-id="' + r.id + '">Approve</button>' : '') + '</div>';
+    }
+    return '<div class="dqf-act"><button type="button" class="dqf-linkbtn" data-do="ignore" data-id="' + r.id + '">Ignore</button>'
+      + '<button type="button" class="b b-s b-sm" data-do="accept" data-id="' + r.id + '">Accept</button></div>';
+  }
+  function tableFor(sk){
+    var rows = viewRows(sk), key = sk + ':' + (S.tab[sk] || 'todo'), heads, cols, rowHtml;
+    if(sk === 'found' || sk === 'newer' || sk === 'older'){
+      heads = ['Address','Current Year','Year Found','Source','Action']; cols = ['34%','13%','15%','20%','18%'];
+      rowHtml = function(r){ return '<td>' + addrCell(r) + '</td><td class="num">' + (r.cur || '<span class="dqf-dash">—</span>') + '</td><td><div class="dqf-yf"><b class="num">' + r.found + '</b>' + yrBadge(sk) + '</div></td>'
+        + '<td><span class="dqf-src">' + esc(r.src.type) + tip(r.src.provider + ' · ' + r.src.date) + '</span></td><td class="c-act">' + actButtons(sk, r) + '</td>'; };
+    } else if(sk === 'mat'){
+      heads = ['Address','Year Built','Current Material','New Material','Classification Basis','Action']; cols = ['28%','13%','17%','13%','13%','16%'];
+      rowHtml = function(r){ return '<td>' + addrCell(r) + '</td><td><div class="dqf-yb"><b class="num">' + r.year + '</b>' + (r.pre ? '<span class="dqf-warnline">' + I.warn + 'Built before the ' + BAN + ' lead ban</span>' : '') + '</div></td>'
+        + '<td><div class="dqf-mat">' + matBadge(r.curMat) + (r.lead ? '<span class="dqf-tag warn">' + I.warn + 'Review</span>' : '') + '</div></td><td>' + matBadge('Non-Lead') + '</td>'
+        + '<td><div class="dqf-basis">' + esc(r.basis) + (r.pre ? '<small>Already classified by Age, but built before ' + BAN + '</small>' : '') + '</div></td><td class="c-act">' + actButtons(sk, r) + '</td>'; };
+    } else if(sk === 'sc'){
+      heads = ['Address','Current Property Classification','New Property Classification','Location Name','Source','Action']; cols = ['22%','16%','17%','17%','12%','16%'];
+      rowHtml = function(r){ return '<td>' + addrCell(r, { details:false }) + '</td><td>' + (r.cur ? esc(r.cur) : '<span class="dqf-dash">—</span>') + '</td><td><span class="dqf-newcls">' + esc(r.prop) + '</span></td><td>' + esc(r.name) + '</td>'
+        + '<td><span class="dqf-src"><a href="#" class="dqf-srclink" data-src="1">' + esc(r.src.short) + '</a>' + tip(r.src.name + ' · ' + r.src.date) + '</span></td><td class="c-act">' + actButtons(sk, r) + '</td>'; };
+    } else {
+      heads = ['Location ID','Current Address','Suggested Address','Action']; cols = ['18%','28%','28%','26%'];
+      rowHtml = function(r){ return '<td><div class="dqf-lid"><button type="button" class="dqf-idlink" data-dqopen="' + r.id + '">' + r.id + '</button><span>' + (r.ext ? esc(r.ext) : 'No external ID') + '</span></div></td>'
+        + '<td><div class="dqf-addr"><b>' + esc(r.addr) + '</b><span>' + esc(r.city) + '</span></div></td>'
+        + '<td>' + snSuggCell(r) + '</td><td class="c-act">' + actButtons(sk, r) + '</td>'; };
+    }
+    var view = pageSlice(key, rows);
+    var h = '<div class="dqf-card">' + tabsHtml(sk) + bulkHtml(sk);
+    if(!rows.length){
+      var t = S.tab[sk] || 'todo';
+      return h + '<div class="dqf-empty"><b>' + (t === 'todo' ? 'Nothing to review in this step' : t === 'ignored' ? 'Nothing ignored yet' : 'No earlier updates') + '</b><span>' + (t === 'todo' ? 'Continue to the next step.' : 'Records show up here after you apply changes.') + '</span></div></div>';
+    }
+    h += '<div class="dqf-tbl-wrap"><table class="dqf-tbl dqf-tbl2"><colgroup>' + cols.map(function(w){ return '<col style="width:' + w + '">'; }).join('') + '</colgroup><thead><tr>' + heads.map(function(x, i){ return '<th' + (i === heads.length - 1 ? ' style="text-align:right"' : '') + '>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+    view.forEach(function(r){
+      h += '<tr class="' + (r.state ? 'is-done ' : '') + (sk === 'mat' && r.lead && !r.state ? 'is-review' : '') + '">' + rowHtml(r) + '</tr>';
+      if(S.edit === r.id) h += '<tr class="dqf-edit"><td colspan="' + heads.length + '">' + snEditor(r) + '</td></tr>';
+    });
+    return h + '</tbody></table></div>' + pagerHtml(key, rows.length) + '</div>';
+  }
+  function matBadge(m){ var c = /^Lead/.test(m) ? 'b-lead' : /^Non/.test(m) ? 'b-nl' : /^Galv/.test(m) ? 'b-galv' : 'b-unk'; return '<span class="badge ' + c + '">' + esc(m) + '</span>'; }
+  function fmtAddr(a){ return a.line1 + (a.line2 ? ', ' + a.line2 : '') + ', ' + a.city + ', ' + a.st + ' ' + a.zip; }
+  function snSuggCell(r){
+    if(r.state === 'edited') return '<span class="dqf-sugg-badge is-edit">' + esc(fmtAddr(r.editVal)) + '</span>';
+    return r.sugg ? '<span class="dqf-sugg-badge">' + esc(fmtAddr(r.sugg)) + '</span>' : '<span class="dqf-nosugg">No suggestion</span>';
+  }
+  function snEditor(r){
+    var v = r.draft || r.editVal || { line1:'', line2:'', city:'Buffalo', st:'NY', zip:r.zip };
+    var f = function(k, lbl, ph, extra){ return '<div class="dqf-field' + (r.err && r.err[k] ? ' err' : '') + (extra || '') + '"><label for="snE_' + k + '">' + lbl + '</label><input id="snE_' + k + '" data-ef="' + k + '" value="' + esc(v[k] || '') + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '>' + (r.err && r.err[k] ? '<span class="err-msg">' + r.err[k] + '</span>' : '') + '</div>'; };
+    return '<div class="dqf-sned">'
+      + (r.sugg ? '<button type="button" class="dqf-usechip" data-usesugg="' + r.id + '">' + I.check + 'Use suggested: ' + esc(fmtAddr(r.sugg)) + '</button>' : '')
+      + '<div class="dqf-sned-grid">' + f('line1', 'Address line 1', 'e.g. 1112 Bailey Ave') + f('line2', 'Address line 2 (optional)', 'Apt, suite, building') + f('city', 'City') + f('st', 'State', 'NY', ' is-st') + f('zip', 'Zip', '14211', ' is-zip') + '</div>'
+      + '<div class="dqf-sned-f"><span>On file: <b>' + esc(r.addr) + '</b>, ' + esc(r.city) + '</span><span class="dqf-tb-sp"></span><button type="button" class="b b-t b-sm" data-ecancel="1">Cancel</button><button type="button" class="b b-p b-sm" data-esave="' + r.id + '">Save address</button></div></div>';
+  }
+
+  /* ---------- review & apply ---------- */
+  // collapsed: first 10; expanded: 20 per page with a pager
+  function rvList(key, title, items, lineFn, tone){
+    S.rvOpen = S.rvOpen || {};
+    var open = !!S.rvOpen[key], per = open ? 20 : 10, pages = open ? Math.max(1, Math.ceil(items.length / per)) : 1;
+    var pg = open ? Math.min(S.rvPage[key] || 1, pages) : 1; S.rvPage[key] = pg;
+    var from = (pg - 1) * per, view = items.slice(from, from + per);
+    var foot = '';
+    if(items.length > 10){
+      foot = '<div class="dqf-rv2-f">'
+        + (open ? '<span class="num">Showing <b>' + nf(from + 1) + '–' + nf(from + view.length) + '</b> of <b>' + nf(items.length) + '</b></span>' : '<span class="num">Showing <b>10</b> of <b>' + nf(items.length) + '</b></span>')
+        + '<span class="dqf-tb-sp"></span>'
+        + (open && pages > 1 ? '<div class="dqf-pg"><button type="button" class="b b-s b-sm" data-rvpg="' + key + '" data-d="-1"' + (pg <= 1 ? ' disabled' : '') + '>Previous</button><span class="num">Page ' + pg + ' of ' + pages + '</span><button type="button" class="b b-s b-sm" data-rvpg="' + key + '" data-d="1"' + (pg >= pages ? ' disabled' : '') + '>Next</button></div>' : '')
+        + '<button type="button" class="dqf-linkbtn dqf-rv2-tog" data-rvopen="' + key + '" aria-expanded="' + open + '">' + (open ? 'Show less' : 'Show all ' + nf(items.length)) + '</button></div>';
+    }
+    return '<section class="dqf-card dqf-rv2"><div class="dqf-rv2-h"><h2>' + title + '<span class="dqf-tag ' + (tone || 'brand') + ' num">' + nf(items.length) + '</span></h2></div>'
+      + (items.length ? '<ul class="dqf-rv2-list">' + view.map(function(r){ return '<li>' + lineFn(r) + '</li>'; }).join('') + '</ul>' + foot : '<div class="dqf-rv-empty">Nothing here. Go back a step to make changes.</div>') + '</section>';
+  }
+  function rvLoc(r){ return '<span class="dqf-rv2-a"><b>' + esc(r.addr) + '</b><span>' + esc(r.city) + ' · ' + r.id + '</span></span>'; }
+  function bodyReview(){
+    var ck = S.check, h = '', ign = 0, pendN = checkPend(ck);
+    stepKeys(ck).forEach(function(k){ ign += live(k).filter(function(r){ return r.state === 'ignored'; }).length; });
+    var arrow = '<span class="dqf-arrow">→</span>';
+    if(ck === 'yb'){
+      var yrs = ['found','newer','older'].reduce(function(a, k){ return a.concat(live(k).filter(function(r){ return r.state === 'accepted'; }).map(function(r){ r._k = k; return r; })); }, []);
+      var mats = live('mat').filter(function(r){ return r.state === 'accepted'; });
+      h += totalsHtml([['Year Built Updates', yrs.length, 'brand'], ['Material Reclassifications', mats.length, 'ok'], ['Ignored', ign, ''], ['Still pending', pendN, 'warn']]);
+      h += rvList('yrs', 'Year Built Updates', yrs, function(r){ return rvLoc(r) + '<span class="dqf-rv2-c num"><span class="dqf-old">' + (r.cur || '—') + '</span>' + arrow + '<b>' + r.found + '</b>' + yrBadge(r._k) + '</span>'; });
+      h += rvList('mats', 'Material Reclassifications', mats, function(r){ return rvLoc(r) + '<span class="dqf-rv2-c">' + matBadge(r.curMat) + arrow + matBadge('Non-Lead') + '<small>Age · built ' + r.year + '</small></span>'; }, 'ok');
+    } else if(ck === 'sc'){
+      var acc = live('sc').filter(function(r){ return r.state === 'accepted'; });
+      h += totalsHtml([['Property Classification Updates', acc.length, 'brand'], ['Ignored', ign, ''], ['Still pending', pendN, 'warn']]);
+      h += rvList('sc', 'Property Classification Updates', acc, function(r){ return rvLoc(r) + '<span class="dqf-rv2-c"><span class="dqf-old">' + esc(r.cur || '—') + '</span>' + arrow + '<span class="dqf-newcls">' + esc(r.prop) + '</span></span>'; });
+    } else {
+      var upd = live('sn').filter(function(r){ return r.state === 'approved' || r.state === 'edited'; }), del = live('sn').filter(function(r){ return r.state === 'del'; });
+      h += totalsHtml([['Address Updates', upd.length, 'brand'], ['Locations to Delete', del.length, 'crit'], ['Ignored', ign, ''], ['Still pending', pendN, 'warn']]);
+      h += rvList('snu', 'Address Updates', upd, function(r){ return '<span class="dqf-rv2-a"><b>' + esc(r.addr) + '</b><span>' + r.id + '</span></span><span class="dqf-rv2-c">' + arrow + '<b>' + esc(fmtAddr(r.state === 'edited' ? r.editVal : r.sugg)) + '</b><small>' + (r.state === 'edited' ? 'Edited' : 'Suggestion') + '</small></span>'; });
+      if(del.length) h += rvList('snd', 'Locations to Delete', del, function(r){ return '<span class="dqf-rv2-a"><b>' + esc(r.addr) + '</b><span>' + r.id + '</span></span><span class="dqf-rv2-c"><span class="dqf-tag crit">Delete location and its assets</span></span>'; }, 'crit');
+    }
+    return h;
+  }
+  function totalsHtml(defs){
+    return '<div class="dqf-card dqf-totals" style="--n:' + defs.length + '">' + defs.map(function(d){ return '<div class="dqf-total' + (d[2] === 'warn' && d[1] ? ' is-warn' : '') + (d[1] ? '' : ' is-zero') + '"><span>' + d[0] + '</span><b class="num">' + nf(d[1]) + '</b></div>'; }).join('') + '</div>';
+  }
+  function nextCheck(){ var i = ORDER.indexOf(S.check); for(var j = 1; j <= 3; j++){ var ck = ORDER[(i + j) % 3]; if(ck !== S.check && checkLive(ck).length) return ck; } return null; }
+  var CHECK_DESC = {
+    sn:'Fix service addresses that couldn’t be validated, so field crews and letters reach the right place.',
+    yb:'Fill in and correct year built from county records, then reclassify lines built after the lead ban.',
+    sc:'Classify schools and licensed childcare sites, which LCRI requires in your sampling plan.'
+  };
+  function bodyChoose(){
+    var left = ORDER.filter(function(ck){ return checkLive(ck).length; }).length;
+    return '<div class="dqf-head"><div><div class="dqf-head-ov">Data quality review</div><h1>Choose a check to start</h1><p>' + (left ? left + ' of 3 checks need attention. Each one ends with its own Review &amp; Apply step.' : 'All checks are done.') + '</p></div></div>'
+      + '<div class="dqf-choose">' + ORDER.map(function(ck){
+        var n = checkLive(ck).length, p = checkPend(ck), d = checkDecided(ck), c = CHECKS[ck];
+        var st = !n ? '<span class="dqf-tag ok"><i></i>Done</span>' : d ? '<span class="dqf-tag brand"><i></i>In progress · ' + nf(d) + ' decided</span>' : '<span class="dqf-tag warn"><i></i>Needs attention</span>';
+        var steps = c.steps.map(function(x){ return x.name; }).join(' · ');
+        return '<section class="dqf-card dqf-ch"><div class="dqf-ch-top"><h2>' + esc(checkTitle(ck)) + '</h2>' + st + '</div>'
+          + '<p>' + CHECK_DESC[ck] + '</p>'
+          + '<div class="dqf-ch-n"><b class="num">' + nf(p) + '</b><span>' + (p === 1 ? c.noun[0] : c.noun[1]) + ' to review</span></div>'
+          + '<div class="dqf-ch-steps">' + c.steps.length + ' steps: ' + steps + '</div>'
+          + '<div class="dqf-ch-f"><button type="button" class="b ' + (n ? 'b-p' : 'b-s') + '" data-start="' + ck + '"' + (n ? '' : ' disabled') + '>' + (!n ? 'Nothing to review' : d ? 'Continue' : 'Start') + (n ? I.next : '') + '</button></div></section>';
+      }).join('') + '</div>';
+  }
+  function bodyProcessing(){
+    var a = S.applied;
+    return '<div class="dqf-card dqf-proc" role="status" aria-live="polite"><span class="dqf-proc-drop">' + (typeof calDrop === 'function' ? calDrop('xl') : '') + '</span><h2>Applying changes…</h2><p class="num">' + nf(a.done) + ' of ' + nf(a.n) + ' records updated</p><span class="dqf-bar dqf-proc-bar"><i style="width:' + Math.round(a.done / Math.max(1, a.n) * 100) + '%"></i></span><small>You can keep this window open. It takes a few seconds.</small></div>';
   }
   function bodyDone(){
-    var a = S.applied;
-    return '<div class="dqf-card dqf-done-hero"><span class="dqf-done-ico">' + I.check.replace('width="13" height="13"', 'width="26" height="26"') + '</span><h2>' + nf(a.n) + ' changes applied</h2>'
-      + '<p>Your inventory is updated' + (a.nonlead ? ' and ' + nf(a.nonlead) + ' service lines can now be classified Non-Lead without digging' : '') + '. ' + (a.left ? nf(a.left) + ' records are still flagged for review.' : 'Every flagged record has been reviewed.') + '</p>'
-      + '<div style="display:flex;gap:10px;margin-top:8px">' + (a.left ? '<button type="button" class="b b-s" data-step="' + a.nextKey + '">Review the rest</button>' : '') + '<button type="button" class="b b-p" data-a="close">Back to Inventory</button></div></div>';
+    var a = S.applied, nx = nextCheck(), nxN = nx ? checkLive(nx).length : 0, c = CHECKS[nx || 'sn'];
+    var hero = a.check === 'yb'
+      ? '<div class="dqf-digs"><span class="dqf-digs-ico">' + I.check.replace('width="13" height="13"', 'width="26" height="26"') + '</span><div><b class="num">' + nf(a.mats) + '</b><span>' + (a.mats === 1 ? 'dig avoided' : 'digs avoided') + '</span></div></div>'
+        + '<p>' + plural(a.mats, 'service line was', 'service lines were') + ' reclassified as Non-Lead based on the year built, so ' + (a.mats === 1 ? 'it doesn’t' : 'they don’t') + ' need a field verification. ' + plural(a.yrs, 'year built record was', 'year built records were') + ' updated.</p>'
+      : '<span class="dqf-done-ico">' + I.check.replace('width="13" height="13"', 'width="26" height="26"') + '</span><h2>' + plural(a.n, 'change', 'changes') + ' applied</h2><p>Your inventory is updated and each change is in the record’s history. ' + (a.ign ? plural(a.ign, 'ignored record', 'ignored records') + ' moved to the Ignored tab.' : '') + '</p>';
+    return '<div class="dqf-card dqf-done-hero">' + hero
+      + (a.pend ? '<p class="dqf-done-left">' + plural(a.pend, 'record is', 'records are') + ' still pending in ' + esc(checkTitle(a.check)) + '. They stay flagged for later.</p>' : '')
+      + '<div class="dqf-done-acts"><button type="button" class="b b-s" data-a="close">Back to Inventory</button>'
+      + (nx ? '<button type="button" class="b b-p" data-check="' + nx + '">Next: ' + esc(checkTitle(nx)) + ' · ' + plural(nxN, c.noun[0], c.noun[1]) + I.next + '</button>' : '') + '</div></div>';
   }
 
   /* ---------- render ---------- */
   function footHtml(){
-    if(S.step === 'done') return '';
-    var tot = ORDER.reduce(function(a, k){ return a + live(CHK[k]).length; }, 0), dec = ORDER.reduce(function(a, k){ return a + decided(CHK[k]); }, 0);
-    var idx = ORDER.indexOf(S.step);
-    var next = S.step === 'review'
-      ? '<button type="button" class="b b-p" data-foot="apply"' + (dec ? '' : ' disabled title="Make at least one decision first"') + '>Apply ' + nf(dec) + ' change' + (dec === 1 ? '' : 's') + '</button>'
-      : '<button type="button" class="b b-p" data-foot="next">Continue to ' + (idx < ORDER.length - 1 ? CHK[ORDER[idx + 1]].short : 'review') + I.next + '</button>';
-    return '<div class="dqf-prog"><span class="num"><b>' + nf(dec) + '</b> of ' + nf(tot) + ' reviewed across all checks</span><span class="dqf-bar"><i style="width:' + (tot ? Math.round(dec / tot * 100) : 0) + '%"></i></span></div><span class="dqf-sp"></span>'
-      + (idx > 0 || S.step === 'review' ? '<button type="button" class="b b-t" data-foot="back">Back</button>' : '')
-      + '<button type="button" class="b b-s" data-foot="save">Save &amp; exit</button>' + next;
+    var c = CHECKS[S.check], st = c.steps[S.step], isRev = st.key === 'review';
+    var rows = isRev ? checkLive(S.check) : live(st.key);
+    var acc = rows.filter(function(r){ return r.state && r.state !== 'ignored' && r.state !== 'del'; }).length, dl = rows.filter(function(r){ return r.state === 'del'; }).length, ig = rows.filter(function(r){ return r.state === 'ignored'; }).length, p = rows.filter(function(r){ return !r.state; }).length;
+    var nxt = isRev
+      ? '<button type="button" class="b b-p" data-foot="apply"' + (checkDecided(S.check) ? '' : ' disabled title="Make at least one decision first"') + '>Apply Changes</button>'
+      : '<button type="button" class="b b-p" data-foot="next">' + (c.steps[S.step + 1].key === 'review' ? 'Review & Apply Changes' : 'Continue to ' + c.steps[S.step + 1].name) + I.next + '</button>';
+    return '<div class="dqf-fcount"><span class="num"><b>' + nf(acc) + '</b> ' + (S.check === 'sn' ? 'approved or edited' : 'accepted') + ' · <b>' + nf(ig) + '</b> ignored' + (dl ? ' · <b>' + nf(dl) + '</b> to delete' : '') + ' · <b>' + nf(p) + '</b> pending</span><small>Your choices won’t be saved to your inventory until you click Apply Changes on the final step.</small></div><span class="dqf-sp"></span>'
+      + (S.step > 0 ? '<button type="button" class="b b-t" data-foot="back">Back</button>' : '')
+      + '<button type="button" class="b b-s" data-foot="save">Save &amp; exit</button>' + nxt;
   }
-  function render(keepScroll){
-    var sc = root.querySelector('.dqf-scroll'), top = sc ? sc.scrollTop : 0;
-    var ae = document.activeElement, aeKey = ae && root.contains(ae) ? (ae.getAttribute('data-search') ? 'search' : null) : null, caret = aeKey ? ae.selectionStart : 0;
-    var body, head;
-    if(ORDER.indexOf(S.step) > -1){
-      var c = CHK[S.step], i = ORDER.indexOf(S.step);
-      head = headHtml('Step ' + (i + 1) + ' of 4', c.title, c.intro);
-      body = bodyA(c);
-    } else if(S.step === 'review'){
-      head = headHtml('Step 4 of 4', 'Review &amp; apply', 'Check your decisions before they change your inventory.');
-      body = bodyReview();
-    } else {
-      head = ''; body = bodyDone();
-    }
-    root.innerHTML = '<nav class="dqf-rail" aria-label="Review steps">' + railHtml() + '</nav><div class="dqf-main"><div class="dqf-scroll"><div class="dqf-inner">' + head + body + '</div></div>' + (S.step === 'done' ? '' : '<div class="dqf-foot">' + footHtml() + '</div>') + '</div>';
-    var nsc = root.querySelector('.dqf-scroll'); if(nsc && keepScroll) nsc.scrollTop = top;
-    if(aeKey === 'search'){ var si = root.querySelector('[data-search]'); if(si){ si.focus(); try { si.setSelectionRange(caret, caret); } catch(e){} } }
-    var ef = root.querySelector('[data-ef]'); if(ef && S.focusEdit){ ef.focus(); if(ef.select) ef.select(); S.focusEdit = false; }
-    syncWidget();
+  function headHtml(){
+    var c = CHECKS[S.check], st = c.steps[S.step];
+    var desc = st.key === 'review' ? 'Check every choice before it changes your inventory.' : '';
+    return '<div class="dqf-head"><div><div class="dqf-head-ov">' + esc(checkTitle(S.check)) + ' · Step ' + (S.step + 1) + ' of ' + c.steps.length + '</div><h1>' + st.name + '</h1>' + (desc ? '<p>' + desc + '</p>' : '') + '</div></div>';
+  }
+  function bannerHtml(){
+    var st = CHECKS[S.check].steps[S.step];
+    if(st.key === 'sc') return '<div class="dqf-card dqf-edge"><span class="dqf-edge-ico">' + I.infoL + '</span><div><b>These matches come from the records we have</b><span>We compare your addresses with state education and childcare licensing records. Review your own records and local listings too, so your LCRI sampling plan includes every school and childcare site you serve.</span></div></div>';
+    if(!st.banner) return '';
+    return '<div class="dqf-card dqf-edge"><span class="dqf-edge-ico">' + I.infoL + '</span><div><span class="dqf-edge-txt">' + st.banner + '</span></div></div>';
+  }
+  function render(keep){
+    var sc = root.querySelector('.dqf-scroll'), top = sc ? sc.scrollTop : 0, body;
+    var st = CHECKS[S.check].steps[S.step];
+    if(S.phase === 'choose') body = bodyChoose();
+    else if(S.phase === 'processing') body = bodyProcessing();
+    else if(S.phase === 'done') body = bodyDone();
+    else body = headHtml() + bannerHtml() + (st.key === 'review' ? bodyReview() : tableFor(st.key));
+    root.innerHTML = '<nav class="dqf-rail" aria-label="' + (S.phase === 'choose' ? 'Data quality checks' : 'Steps in ' + esc(checkTitle(S.check))) + '">' + railHtml() + '</nav><div class="dqf-main"><div class="dqf-scroll"><div class="dqf-inner">' + body + '</div></div>'
+      + (S.phase === 'review' ? '<div class="dqf-foot">' + footHtml() + '</div>' : '') + '</div>';
+    var nsc = root.querySelector('.dqf-scroll'); if(nsc && keep) nsc.scrollTop = top;
+    var ef = root.querySelector('[data-ef="line1"]'); if(ef && S.focusEdit){ ef.focus(); S.focusEdit = false; }
+    window.dqfPending = appliedPending();
   }
 
   /* ---------- decisions ---------- */
-  function findRow(c, id){ for(var i = 0; i < c.rows.length; i++) if(c.rows[i].id === id) return c.rows[i]; return null; }
-  function decide(c, r, st){ r.state = st; delete S.sel[c.key][r.id]; S.stick[c.key][r.id] = true; }
-  function undo(c, r){ r.state = null; r.editVal = null; }
-  function undoMany(c, rows){
-    if(!rows.length) return;
-    var prev = rows.map(function(r){ return [r, r.state, r.editVal]; });
-    rows.forEach(function(r){ undo(c, r); delete S.sel[c.key][r.id]; });
-    render(true);
-    showSnack(nf(rows.length) + ' decision' + (rows.length === 1 ? '' : 's') + ' undone', function(){ prev.forEach(function(p){ p[0].state = p[1]; p[0].editVal = p[2]; }); render(true); }, 'Redo');
-  }
-  function startEdit(c, r){ S.edit = c.key + ':' + r.id; S.focusEdit = true; r.err = false; r.draft = null; r.draftY = null; r.draftC = null; }
-  function saveEdit(c, r){
-    var box = root.querySelector('.dqf-editor'); if(!box) return;
-    var v = function(k){ var e = box.querySelector('[data-ef="' + k + '"]'); return e ? e.value.trim() : ''; };
-    if(c.key === 'sn'){
-      var line = v('line');
-      if(!/^\d+\s+\S+/.test(line) && !/^lot\s+\d+/i.test(line)){ r.err = true; r.draft = { line:line, city:v('city'), st:v('st'), zip:v('zip') }; render(true); return; }
-      r.editVal = line; r.zip = v('zip') || r.zip;
-    } else if(c.key === 'yb'){
-      var y = Number(v('year'));
-      if(!(y >= 1800 && y <= 2026)){ r.err = true; r.draftY = v('year'); render(true); return; }
-      r.editVal = String(y);
-    } else r.editVal = v('cls');
-    r.err = false; S.edit = null; decide(c, r, 'edited');
-    render(true); showSnack(c.st.edited + ': ' + r.addr, function(){ undo(c, r); render(true); });
-  }
-
-  /* ---------- bulk with friction ---------- */
-  function confirmBulk(c, which, rows){
-    if(which === 'approve') rows = rows.filter(canApprove);
-    if(!rows.length) return;
-    var n = rows.length;
-    var title = which === 'approve'
-      ? (c.key === 'sn' ? 'Approve ' + nf(n) + ' suggested address' + (n === 1 ? '' : 'es') + '?' : c.key === 'yb' ? 'Accept the county’s year for ' + nf(n) + ' location' + (n === 1 ? '' : 's') + '?' : 'Accept ' + nf(n) + ' classification' + (n === 1 ? '' : 's') + '?')
-      : (c.key === 'sn' ? 'Keep ' + nf(n) + ' address' + (n === 1 ? '' : 'es') + ' as they are?' : c.key === 'yb' ? 'Keep your year for ' + nf(n) + ' location' + (n === 1 ? '' : 's') + '?' : 'Mark ' + nf(n) + ' as not a match?');
-    var line = function(r){
-      if(c.key === 'sn') return which === 'approve' ? '<span>' + esc(r.addr) + '</span><span class="dqf-arrow">→</span><b>' + esc(r.sugg) + '</b>' : '<b>' + esc(r.addr) + '</b>';
-      if(c.key === 'yb') return '<span>' + esc(r.addr) + '</span><span style="margin-left:auto" class="num">' + (which === 'approve' ? (r.cur || 'Blank') + ' → <b>' + r.found + '</b>' : 'Keeps <b>' + (r.cur || 'blank') + '</b>') + '</span>';
-      return '<span>' + esc(r.name) + '</span><span style="margin-left:auto">' + (which === 'approve' ? '<b>' + esc(r.prop) + '</b>' : 'Not a match') + '</span>';
-    };
-    var list = '<ul class="dqf-modal-list">' + rows.slice(0, 4).map(function(r){ return '<li>' + line(r) + '</li>'; }).join('') + (n > 4 ? '<li class="more">and ' + nf(n - 4) + ' more</li>' : '') + '</ul>';
-    var note = which === 'approve'
-      ? 'Nothing changes in your inventory yet. You can undo any of these before you apply on the last step.'
-      : (c.key === 'sc' ? 'These addresses won’t be suggested as schools or childcare again unless the source data changes.' : 'This check won’t flag them again unless the data changes. You can undo before you apply.');
-    var ack = which === 'approve' ? 'I’ve checked these ' + (c.key === 'sn' ? 'suggestions' : 'changes') + ' and they look right' : 'I’ve checked that these should stay as they are';
-    var okLbl = (which === 'approve' ? c.approveVerb : c.keepVerb) + ' ' + nf(n);
-    modal.innerHTML = '<div class="dqf-modal" role="dialog" aria-modal="true" aria-labelledby="dqfMT"><div class="dqf-modal-h"><h2 id="dqfMT">' + title + '</h2></div><div class="dqf-modal-b">' + list + '<span>' + note + '</span>'
-      + '<label class="dqf-ack"><input type="checkbox" id="dqfAck"> <span>' + ack + '</span></label></div>'
-      + '<div class="dqf-modal-f"><button type="button" class="b b-s" data-m="cancel">Cancel</button><button type="button" class="b b-p is-dis" data-m="ok" aria-disabled="true" title="Tick the box above first">' + okLbl + '</button></div></div>';
-    modal.hidden = false;
-    var ackEl = modal.querySelector('#dqfAck'), okB = modal.querySelector('[data-m="ok"]');
-    ackEl.focus();
-    ackEl.onchange = function(){ okB.classList.toggle('is-dis', !ackEl.checked); okB.setAttribute('aria-disabled', String(!ackEl.checked)); okB.title = ackEl.checked ? '' : 'Tick the box above first'; };
-    modal.onclick = function(e){
-      var b = e.target.closest('[data-m]');
-      if(e.target === modal || (b && b.getAttribute('data-m') === 'cancel')){ modal.hidden = true; return; }
-      if(b && b.getAttribute('data-m') === 'ok'){
-        if(!ackEl.checked){ ackEl.parentNode.style.borderColor = '#D70049'; ackEl.focus(); return; }
-        modal.hidden = true;
-        var st = which === 'approve' ? 'approved' : 'kept';
-        rows.forEach(function(r){ decide(c, r, st); });
-        S.sel[c.key] = {};
-        render(true);
-        showSnack(nf(n) + ' ' + pl(c, n) + ' ' + (which === 'approve' ? (c.key === 'sn' ? 'approved' : 'accepted') : (c.key === 'sc' ? 'marked not a match' : 'kept')), function(){ rows.forEach(function(r){ undo(c, r); }); render(true); });
-      }
-    };
-  }
-  var snackT = null;
+  function findRow(id){ var sk = CHECKS[S.check].steps[S.step].key; return rowsOf(sk).filter(function(r){ return r.id === id; })[0]; }
+  function curKey(){ return CHECKS[S.check].steps[S.step].key; }
+  function decide(r, st){ r.state = st; }
+  function undo(r){ r.state = null; r.editVal = null; }
   function showSnack(msg, undoFn, lbl){
     snack.innerHTML = '<span>' + esc(msg) + '</span>' + (undoFn ? '<button type="button">' + (lbl || 'Undo') + '</button>' : '');
     snack.classList.add('show');
     var b = snack.querySelector('button'); if(b) b.onclick = function(){ snack.classList.remove('show'); undoFn(); };
-    clearTimeout(snackT); snackT = setTimeout(function(){ snack.classList.remove('show'); }, 6000);
+    clearTimeout(showSnack.t); showSnack.t = setTimeout(function(){ snack.classList.remove('show'); }, 6000);
   }
-
-  /* ---------- row ⋯ menu ---------- */
-  function openMenu(btn, c, r, onlyDel){
-    var items = menuItems(c, r).filter(function(it){ return !onlyDel || it[0] === 'del' || it[0] === '-'; }).filter(function(it, i, a){ return it[0] !== '-' || (i > 0 && i < a.length - 1); });
-    menu.innerHTML = items.map(function(it){ return it[0] === '-' ? '<hr>' : '<button type="button" role="menuitem" data-mi="' + it[0] + '"' + (it[3] ? ' class="danger"' : '') + '><span>' + it[1] + '<small>' + it[2] + '</small></span></button>'; }).join('');
+  function confirmDlg(o){
+    modal.innerHTML = '<div class="dqf-modal" role="dialog" aria-modal="true" aria-labelledby="dqfMT"><div class="dqf-modal-h"><h2 id="dqfMT">' + o.title + '</h2></div><div class="dqf-modal-b">' + (o.list || '') + '<span>' + o.note + '</span>'
+      + (o.ack ? '<label class="dqf-ack"><input type="checkbox" id="dqfAck"> <span>' + o.ack + '</span></label>' : '') + '</div>'
+      + '<div class="dqf-modal-f"><button type="button" class="b b-s" data-m="cancel">Cancel</button><button type="button" class="b ' + (o.danger ? 'b-d' : 'b-p') + (o.ack ? ' is-dis' : '') + '" data-m="ok"' + (o.ack ? ' aria-disabled="true" title="Tick the box above first"' : '') + '>' + o.ok + '</button></div></div>';
+    modal.hidden = false;
+    var ack = modal.querySelector('#dqfAck'), okB = modal.querySelector('[data-m="ok"]');
+    (ack || okB).focus();
+    if(ack) ack.onchange = function(){ okB.classList.toggle('is-dis', !ack.checked); okB.setAttribute('aria-disabled', String(!ack.checked)); okB.title = ack.checked ? '' : 'Tick the box above first'; };
+    modal.onclick = function(e){
+      var b = e.target.closest('[data-m]');
+      if(e.target === modal || (b && b.getAttribute('data-m') === 'cancel')){ modal.hidden = true; return; }
+      if(b && b.getAttribute('data-m') === 'ok'){ if(ack && !ack.checked){ ack.focus(); return; } modal.hidden = true; o.onOk(); }
+    };
+  }
+  function listPreview(rows, fn){ return '<ul class="dqf-modal-list">' + rows.slice(0, 4).map(function(r){ return '<li>' + fn(r) + '</li>'; }).join('') + (rows.length > 4 ? '<li class="more">and ' + nf(rows.length - 4) + ' more</li>' : '') + '</ul>'; }
+  function bulk(which){
+    var sk = curKey(), p = pend(sk), rows = which === 'accept' ? (sk === 'mat' ? p.filter(function(r){ return !r.lead; }) : sk === 'sn' ? p.filter(function(r){ return r.sugg; }) : p) : p;
+    if(!rows.length) return;
+    var n = rows.length, acc = which === 'accept', verb = sk === 'sn' ? 'Approve' : 'Accept';
+    var line = function(r){ return sk === 'sn' ? '<span>' + esc(r.addr) + '</span>' + (acc ? '<span class="dqf-arrow">→</span><b>' + esc(r.sugg.line1) + '</b>' : '') : sk === 'mat' ? '<span>' + esc(r.addr) + '</span><span style="margin-left:auto">' + (acc ? '<b>Non-Lead</b>' : 'Ignored') + '</span>' : sk === 'sc' ? '<span>' + esc(r.addr) + '</span><span style="margin-left:auto">' + (acc ? '<b>' + esc(r.prop) + '</b>' : 'Ignored') + '</span>' : '<span>' + esc(r.addr) + '</span><span style="margin-left:auto" class="num">' + (acc ? (r.cur || '—') + ' → <b>' + r.found + '</b>' : 'Ignored') + '</span>'; };
+    confirmDlg({
+      title: acc ? verb + ' ' + plural(n, 'suggestion', 'suggestions') + '?' : 'Ignore ' + plural(n, 'record', 'records') + '?',
+      list: listPreview(rows, line),
+      note: acc ? 'Nothing changes in your inventory until you click Apply Changes on the final step. You can undo any of these before then.' : 'Once applied, ignored records move to the Ignored tab and aren’t flagged again unless their source data changes.',
+      ack: acc ? 'I’ve checked these suggestions and they look right' : 'I’ve checked that these should be ignored',
+      ok: (acc ? verb : 'Ignore') + ' ' + nf(n),
+      onOk: function(){
+        rows.forEach(function(r){ decide(r, acc ? okVerb(sk) : 'ignored'); }); render(true);
+        showSnack(plural(n, 'record', 'records') + ' ' + (acc ? okVerb(sk) : 'ignored'), function(){ rows.forEach(undo); render(true); });
+      }
+    });
+  }
+  function acceptOne(r){
+    var sk = curKey();
+    if(sk === 'mat' && r.lead){
+      confirmDlg({ title:'Reclassify a line recorded as Lead?', list:listPreview([r], function(x){ return '<span>' + esc(x.addr) + ' · built ' + x.year + '</span><span style="margin-left:auto">' + matBadge('Lead') + ' <span class="dqf-arrow">→</span> ' + matBadge('Non-Lead') + '</span>'; }),
+        note:'This line is recorded as Lead in your inventory. Reclassifying it by age overrides that record, so confirm the Lead entry was a mistake before you accept.', ack:'I’ve confirmed the Lead record is wrong for this line', ok:'Accept suggestion',
+        onOk:function(){ decide(r, 'accepted'); render(true); } });
+      return;
+    }
+    decide(r, okVerb(sk)); render(true);
+  }
+  function apply(){
+    var ck = S.check, rows = checkLive(ck).filter(function(r){ return r.state; });
+    var a = { check:ck, n:rows.length, done:0, ign:rows.filter(function(r){ return r.state === 'ignored'; }).length,
+      yrs:['found','newer','older'].reduce(function(t, k){ return t + live(k).filter(function(r){ return r.state === 'accepted'; }).length; }, 0),
+      mats:live('mat').filter(function(r){ return r.state === 'accepted'; }).length };
+    S.applied = a; S.phase = 'processing'; render();
+    var steps = 6, i = 0;
+    var t = setInterval(function(){
+      i++; a.done = Math.min(a.n, Math.round(a.n * i / steps));
+      if(i < steps){ var pm = root.querySelector('.dqf-proc p'), pb = root.querySelector('.dqf-proc-bar i'); if(pm) pm.textContent = nf(a.done) + ' of ' + nf(a.n) + ' records updated'; if(pb) pb.style.width = Math.round(a.done / Math.max(1, a.n) * 100) + '%'; return; }
+      clearInterval(t);
+      rows.forEach(function(r){ r.applied = r.state === 'ignored' ? 'ignored' : r.state; r.appliedOn = 'Dec 7, 2026'; });
+      a.pend = checkPend(ck); S.phase = 'done'; render();
+      if(typeof refreshDQWidget === 'function') try { refreshDQWidget(); } catch(e){}
+      if(typeof buildWidgets === 'function') try { buildWidgets(); } catch(e){}
+    }, 320);
+  }
+  function saveEdit(r){
+    var box = root.querySelector('.dqf-sned'); if(!box) return;
+    var v = {}; ['line1','line2','city','st','zip'].forEach(function(k){ var e = box.querySelector('[data-ef="' + k + '"]'); v[k] = e ? e.value.trim() : ''; });
+    v.st = v.st.toUpperCase();
+    var err = {};
+    if(!/^\d+\s+\S+/.test(v.line1)) err.line1 = 'Enter a house number and street, like 1112 Bailey Ave.';
+    if(!v.city) err.city = 'Enter a city.';
+    if(!/^[A-Z]{2}$/.test(v.st)) err.st = 'Use the 2-letter state, like NY.';
+    if(!/^\d{5}$/.test(v.zip)) err.zip = 'Use 5 digits, like 14211.';
+    if(Object.keys(err).length){ r.err = err; r.draft = v; render(true); return; }
+    r.err = null; r.draft = null; r.editVal = v; S.edit = null; decide(r, 'edited'); render(true);
+  }
+  function openMenu(btn, r){
+    menu.innerHTML = '<button type="button" role="menuitem" data-mi="del" class="danger"><span>Delete location<small>Not a real service address</small></span></button>';
     menu.hidden = false;
     var rc = btn.getBoundingClientRect(), mh = menu.offsetHeight, mw = menu.offsetWidth;
     menu.style.top = (rc.bottom + 6 + mh > window.innerHeight ? rc.top - mh - 6 : rc.bottom + 6) + 'px';
     menu.style.left = Math.max(8, rc.right - mw) + 'px';
-    var f = menu.querySelector('button'); if(f) f.focus();
+    menu.querySelector('button').focus();
     menu.onclick = function(e){
-      var it = e.target.closest('[data-mi]'); if(!it) return;
-      menu.hidden = true;
-      var a = it.getAttribute('data-mi');
-      if(a === 'edit'){ startEdit(c, r); render(true); }
-      else if(a === 'keep'){ decide(c, r, 'kept'); render(true); showSnack(c.st.kept + ': ' + r.addr, function(){ undo(c, r); render(true); }); }
-      else if(a === 'del'){
-        modal.innerHTML = '<div class="dqf-modal" role="dialog" aria-modal="true"><div class="dqf-modal-h"><h2>Mark ' + esc(r.addr) + ' for deletion?</h2></div><div class="dqf-modal-b"><span>The location and its assets leave your inventory when you apply. An admin can restore them from Recently deleted for 30 days.</span></div><div class="dqf-modal-f"><button type="button" class="b b-s" data-m="cancel">Cancel</button><button type="button" class="b b-d" data-m="ok">Mark for deletion</button></div></div>';
-        modal.hidden = false; modal.querySelector('[data-m="ok"]').focus();
-        modal.onclick = function(e2){ var b = e2.target.closest('[data-m]'); if(e2.target === modal || (b && b.getAttribute('data-m') === 'cancel')){ modal.hidden = true; return; } if(b){ modal.hidden = true; decide(c, r, 'del'); render(true); showSnack('Marked for deletion: ' + r.addr, function(){ undo(c, r); render(true); }); } };
-      }
+      if(!e.target.closest('[data-mi]')) return; menu.hidden = true;
+      confirmDlg({ title:'Delete ' + esc(r.addr) + '?', note:'The location and its assets leave your inventory when you click Apply Changes. An admin can restore them from Recently deleted for 30 days.', ok:'Mark for deletion', danger:true,
+        onOk:function(){ decide(r, 'del'); render(true); showSnack('Marked for deletion: ' + r.addr, function(){ undo(r); render(true); }); } });
     };
   }
   document.addEventListener('click', function(e){ if(!menu.hidden && !menu.contains(e.target) && !e.target.closest('[data-menu]')) menu.hidden = true; }, true);
 
   /* ---------- events ---------- */
   root.addEventListener('click', function(e){
-    var t, c = CHK[S.step];
+    var t;
     if((t = e.target.closest('[data-a="close"]'))){ close(); return; }
     if((t = e.target.closest('[data-a="help"]'))){ showSnack('A 120Water data specialist will reach out within one business day.'); return; }
-    if((t = e.target.closest('[data-layout]'))){ S.layout = t.getAttribute('data-layout'); S.focus = false; S.edit = null; try { localStorage.setItem('dqf.layout', S.layout); } catch(err){} render(); return; }
-    if((t = e.target.closest('[data-step]'))){ go(t.getAttribute('data-step')); return; }
+    if((t = e.target.closest('[data-a="choose"]'))){ choose(); return; }
+    if((t = e.target.closest('[data-start]'))){ if(!t.disabled) startCheck(t.getAttribute('data-start')); return; }
+    if((t = e.target.closest('[data-check]'))){ startCheck(t.getAttribute('data-check')); return; }
+    if((t = e.target.closest('[data-gostep]'))){ if(!t.disabled) go(S.check, Number(t.getAttribute('data-gostep'))); return; }
     if((t = e.target.closest('[data-dqopen]'))){
-      var row = null; ORDER.forEach(function(k){ row = row || findRow(CHK[k], t.getAttribute('data-dqopen')); });
-      if(row && window.openInvRecordFromDQ) window.openInvRecordFromDQ({ id:row.id, addr:row.addr, city:row.city, tab:'location' });
+      var id = t.getAttribute('data-dqopen'), row = null;
+      Object.keys(DATA).forEach(function(k){ row = row || DATA[k].filter(function(r){ return r.id === id; })[0]; });
+      if(row && window.openInvRecordFromDQ) window.openInvRecordFromDQ({ id:row.id, extId:row.ext, addr:row.addr, city:row.city, tab:'location' });
       return;
     }
+    if((t = e.target.closest('[data-src]'))){ e.preventDefault(); showSnack('Opens the source dataset in a new tab.'); return; }
     if((t = e.target.closest('[data-foot]'))){
       var f = t.getAttribute('data-foot');
       if(f === 'save'){ close(); if(window._dqfToast) window._dqfToast(); return; }
-      if(f === 'back'){ var i0 = ORDER.indexOf(S.step); go(S.step === 'review' ? ORDER[ORDER.length - 1] : ORDER[Math.max(0, i0 - 1)]); return; }
-      if(f === 'next'){ var i1 = ORDER.indexOf(S.step); go(i1 < ORDER.length - 1 ? ORDER[i1 + 1] : 'review'); return; }
-      if(f === 'apply'){ if(t.disabled) return; apply(t); return; }
-    }
-    if(!c) return;
-    var gA = function(t){ return catRows(c, t.getAttribute('data-g')); };
-    if((t = e.target.closest('[data-bulkundo]'))){
-      var ur = gA(t).filter(function(r){ return r.state && (t.getAttribute('data-bulkundo') !== 'sel' || S.sel[c.key][r.id]); });
-      undoMany(c, ur); return;
-    }
-    if((t = e.target.closest('[data-pg]'))){ var pk = c.key + ':' + t.getAttribute('data-g'); S.page[pk] = (S.page[pk] || 1) + Number(t.getAttribute('data-pg')); render(true); var sec = t.closest('.dqf-cat'); var hk = root.querySelector('[data-grp="' + pk + '"]'); if(hk) hk.closest('.dqf-cat').scrollIntoView({block:'start'}); return; }
-    if((t = e.target.closest('[data-selall]'))){ gA(t).forEach(function(r){ S.sel[c.key][r.id] = true; }); render(true); return; }
-    if((t = e.target.closest('[data-selclear]'))){ gA(t).forEach(function(r){ delete S.sel[c.key][r.id]; }); render(true); return; }
-    if((t = e.target.closest('[data-bulk]'))){ if(t.disabled) return; var br = gA(t).filter(function(r){ return !r.state && (t.getAttribute('data-scope') === 'view' || S.sel[c.key][r.id]); }); confirmBulk(c, t.getAttribute('data-bulk'), br); return; }
-    if((t = e.target.closest('[data-gall]'))){ var gk = t.getAttribute('data-gall'); S.grpAll[gk] = !S.grpAll[gk]; render(true); return; }
-    if((t = e.target.closest('[data-grp]'))){ var gk2 = t.getAttribute('data-grp'), cur = t.getAttribute('aria-expanded') === 'true'; S.grpOpen[gk2] = !cur; render(true); return; }
-    if((t = e.target.closest('[data-undo]'))){ var ru = findRow(c, t.getAttribute('data-undo')); if(ru){ undo(c, ru); render(true); } return; }
-    if((t = e.target.closest('[data-do]'))){
-      var r = findRow(c, t.getAttribute('data-id')), a = t.getAttribute('data-do'); if(!r) return;
-      if(a === 'edit'){ startEdit(c, r); render(true); return; }
-      if(a === 'keep'){ decide(c, r, 'kept'); render(true); return; }
-      decide(c, r, 'approved'); render(true);
+      if(f === 'back'){ go(S.check, S.step - 1); return; }
+      if(f === 'next'){ go(S.check, S.step + 1); return; }
+      if(f === 'apply' && !t.disabled){ apply(); return; }
       return;
     }
-    if((t = e.target.closest('[data-dec]'))){
-      var rd = findRow(c, t.getAttribute('data-id')), d = t.getAttribute('data-dec'); if(!rd || t.disabled) return;
-      var map = { approve:'approved', keep:'kept', edit:'edited' };
-      if(rd.state === map[d]){ undo(c, rd); S.edit = null; render(true); return; }
-      if(d === 'edit'){ startEdit(c, rd); render(true); return; }
-      S.edit = null; decide(c, rd, map[d]); render(true); return;
+    if((t = e.target.closest('[data-rvopen]'))){ var ok2 = t.getAttribute('data-rvopen'); S.rvOpen = S.rvOpen || {}; S.rvOpen[ok2] = !S.rvOpen[ok2]; S.rvPage[ok2] = 1; render(true); if(!S.rvOpen[ok2]){ var sec = root.querySelector('[data-rvopen="' + ok2 + '"]'); if(sec) sec.closest('.dqf-rv2').scrollIntoView({ block:'nearest' }); } return; }
+    if((t = e.target.closest('[data-rvpg]'))){ var rk = t.getAttribute('data-rvpg'); S.rvPage[rk] = (S.rvPage[rk] || 1) + Number(t.getAttribute('data-d')); render(true); return; }
+    var sk = curKey();
+    if((t = e.target.closest('[data-tab]'))){ S.tab[sk] = t.getAttribute('data-tab'); S.edit = null; render(true); return; }
+    if((t = e.target.closest('[data-pg]'))){ var pk = sk + ':' + (S.tab[sk] || 'todo'); S.page[pk] = (S.page[pk] || 1) + Number(t.getAttribute('data-pg')); render(true); var card = root.querySelector('.dqf-tabs'); if(card) card.scrollIntoView({ block:'start' }); return; }
+    if((t = e.target.closest('[data-bulk]'))){ bulk(t.getAttribute('data-bulk')); return; }
+    if((t = e.target.closest('[data-bulkundo]'))){
+      var dec = live(sk).filter(function(r){ return r.state; }), prev = dec.map(function(r){ return [r, r.state, r.editVal]; });
+      dec.forEach(undo); render(true);
+      showSnack(plural(dec.length, 'decision', 'decisions') + ' undone', function(){ prev.forEach(function(p){ p[0].state = p[1]; p[0].editVal = p[2]; }); render(true); }, 'Redo');
+      return;
     }
-    if((t = e.target.closest('[data-menu]'))){ var rm = findRow(c, t.getAttribute('data-menu')); if(rm) openMenu(t, c, rm, t.getAttribute('data-menuset') === 'del'); return; }
-    if((t = e.target.closest('[data-esave]'))){ var rs = findRow(c, t.getAttribute('data-esave')); if(rs) saveEdit(c, rs); return; }
+    if((t = e.target.closest('[data-undo]'))){ var ru = findRow(t.getAttribute('data-undo')); if(ru){ undo(ru); render(true); } return; }
+    if((t = e.target.closest('[data-do]'))){
+      var r = findRow(t.getAttribute('data-id')), a = t.getAttribute('data-do'); if(!r) return;
+      if(a === 'edit'){ S.edit = r.id; S.focusEdit = true; r.err = null; r.draft = null; render(true); return; }
+      if(a === 'ignore'){ decide(r, 'ignored'); render(true); return; }
+      acceptOne(r); return;
+    }
+    if((t = e.target.closest('[data-menu]'))){ var rm = findRow(t.getAttribute('data-menu')); if(rm) openMenu(t, rm); return; }
+    if((t = e.target.closest('[data-usesugg]'))){ var rs = findRow(t.getAttribute('data-usesugg')); if(rs){ rs.draft = Object.assign({}, rs.sugg); rs.err = null; render(true); } return; }
+    if((t = e.target.closest('[data-esave]'))){ var re = findRow(t.getAttribute('data-esave')); if(re) saveEdit(re); return; }
     if((t = e.target.closest('[data-ecancel]'))){ S.edit = null; render(true); return; }
-    if((t = e.target.closest('[data-euse]'))){ var re = findRow(c, t.getAttribute('data-euse')); if(re){ S.edit = null; decide(c, re, 'approved'); render(true); } return; }
-  });
-  root.addEventListener('change', function(e){
-    var c = CHK[S.step]; if(!c) return;
-    var t = e.target;
-    if(t.matches('[data-cb]')){ var id = t.getAttribute('data-cb'); if(t.checked) S.sel[c.key][id] = true; else delete S.sel[c.key][id]; render(true); return; }
-    if(t.matches('[data-cbpage]')){
-      var gk = c.key + ':' + t.getAttribute('data-g'), rr = catRows(c, t.getAttribute('data-g')), f0 = ((S.page[gk] || 1) - 1) * PER;
-      rr.slice(f0, f0 + PER).forEach(function(r){ if(t.checked) S.sel[c.key][r.id] = true; else delete S.sel[c.key][r.id]; });
-      render(true); return;
-    }
-  });
-  var searchT = null;
-  root.addEventListener('input', function(e){
-    var c = CHK[S.step]; if(!c || !e.target.matches('[data-search]')) return;
-    S.q[c.key] = e.target.value; S.page[c.key] = 1;
-    clearTimeout(searchT); searchT = setTimeout(function(){ render(true); }, 160);
   });
   root.addEventListener('keydown', function(e){
-    if(e.key === 'Enter' && e.target.matches('[data-ef]')){ e.preventDefault(); var c = CHK[S.step]; var id = (S.edit || '').split(':')[1]; var r = c && findRow(c, id); if(r) saveEdit(c, r); return; }
-    if(e.key === 'Escape' && e.target.matches('[data-ef]')){ S.edit = null; render(true); return; }
-    if((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-grp]')){ e.preventDefault(); e.target.click(); }
+    if(e.key === 'Enter' && e.target.matches('[data-ef]')){ e.preventDefault(); var r = findRow(S.edit); if(r) saveEdit(r); }
   });
   document.addEventListener('keydown', function(e){
-    if(root.hidden) return;
-    if(e.key === 'Escape'){
-      if(!modal.hidden){ modal.hidden = true; return; }
-      if(!menu.hidden){ menu.hidden = true; return; }
-      if(document.querySelector('#rowDetailDrawerBg.open')) return;
-      if(S.edit){ S.edit = null; render(true); return; }
-      return;
-    }
+    if(root.hidden || e.key !== 'Escape') return;
+    if(!modal.hidden){ modal.hidden = true; return; }
+    if(!menu.hidden){ menu.hidden = true; return; }
+    if(document.querySelector('#rowDetailDrawerBg.open')) return;
+    if(S.edit){ S.edit = null; render(true); }
   });
+
   /* ---------- navigation ---------- */
-  function go(step){ ORDER.forEach(function(k){ S.stick[k] = {}; }); S.step = step; S.edit = null; S.focus = false; menu.hidden = true; snack.classList.remove('show'); if(step !== 'done') S.applied = S.applied && step === 'done' ? S.applied : null; render(); var sc = root.querySelector('.dqf-scroll'); if(sc) sc.scrollTop = 0; }
-  function apply(btn){
-    btn.classList.add('is-dis'); btn.textContent = 'Applying…';
-    setTimeout(function(){
-      var n = 0, nonlead = 0;
-      ORDER.forEach(function(k){ live(CHK[k]).forEach(function(r){ if(r.state){ n++; if(k === 'yb' && r.state !== 'kept' && ybImpact(r)) nonlead++; r.applied = true; } }); });
-      var left = ORDER.reduce(function(a, k){ return a + pend(CHK[k]).length; }, 0);
-      var nextKey = ORDER.filter(function(k){ return pend(CHK[k]).length; })[0] || 'sn';
-      S.applied = { n:n, nonlead:nonlead, left:left, nextKey:nextKey };
-      window.dqfPending = appliedPending();
-      S.step = 'done'; render();
-      if(typeof refreshDQWidget === 'function') try { refreshDQWidget(); } catch(e){}
-      if(typeof buildWidgets === 'function') try { buildWidgets(); } catch(e){}
-    }, 900);
+  function go(ck, step){
+    S.check = ck; S.step = Math.max(0, Math.min(step, CHECKS[ck].steps.length - 1)); S.edit = null; S.phase = 'review'; menu.hidden = true; snack.classList.remove('show');
+    render(); var sc = root.querySelector('.dqf-scroll'); if(sc) sc.scrollTop = 0;
+    var h = root.querySelector('h1'); if(h){ h.setAttribute('tabindex', '-1'); h.focus({ preventScroll:true }); }
   }
-  function open(step){
+  // land on the first step that still has something to review
+  function startCheck(ck){
+    var steps = CHECKS[ck].steps, idx = 0;
+    for(var i = 0; i < steps.length - 1; i++){ if(pend(steps[i].key).length){ idx = i; break; } }
+    go(ck, idx);
+  }
+  function choose(){
+    S.phase = 'choose'; S.edit = null; menu.hidden = true; snack.classList.remove('show');
+    render(); var sc = root.querySelector('.dqf-scroll'); if(sc) sc.scrollTop = 0;
+    var h = root.querySelector('h1'); if(h){ h.setAttribute('tabindex', '-1'); h.focus({ preventScroll:true }); }
+  }
+  function open(ck){
     S.open = true; root.hidden = false; document.documentElement.style.overflow = 'hidden';
-    var first = ORDER.filter(function(k){ return pend(CHK[k]).length; })[0] || 'review';
-    S.step = step || first; S.focus = false; S.edit = null;
-    render();
-    var sc = root.querySelector('.dqf-scroll'); if(sc) sc.scrollTop = 0;
-    var h = root.querySelector('h1'); if(h){ h.setAttribute('tabindex', '-1'); h.focus({preventScroll:true}); }
+    if(ck) startCheck(ck); else choose();   // "Review all" lands on the chooser
   }
   function close(){
     root.hidden = true; S.open = false; menu.hidden = true; modal.hidden = true; snack.classList.remove('show');
@@ -16365,7 +16507,6 @@ function pwGateToggleVisibility(){
   window.openDQFunnel = open;
   window.closeDQFunnel = close;
 })();
-
 </script>
 <script>
 (function(){
