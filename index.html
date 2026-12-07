@@ -4532,13 +4532,18 @@ html:has(#dqFunnel:not([hidden])) #toastContainer{display:none !important;}
 .dqf-warnline{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:#A86000;}
 .dqf-tbl2 tr.is-review td{background:#FFFCF3;}
 .dqf-tbl2 tr.is-review td:first-child{box-shadow:inset 3px 0 0 #E08A1C;}
-.dqf-src{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--text);}
+.dqf-src{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--text);white-space:nowrap;}
 .dqf-srclink{color:var(--brand);font-weight:500;}
 .dqf-tip{position:relative;display:inline-grid;place-items:center;color:var(--text-3);cursor:help;border-radius:50%;}
 .dqf-tip:hover,.dqf-tip:focus-visible{color:var(--brand);}
 .dqf-tip::after{content:attr(data-tip);position:absolute;right:-8px;bottom:calc(100% + 8px);width:240px;padding:9px 12px;border-radius:8px;background:#21252B;color:#fff;font-size:12px;font-weight:400;line-height:1.45;white-space:normal;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:20;}
 .dqf-tip:hover::after,.dqf-tip:focus-visible::after{opacity:1;transform:none;}
 .dqf-newcls{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--ok-tint,#E5F5EF);color:var(--ok,#007F4A);font-size:13px;font-weight:600;line-height:1.4;}
+.dqf-scname{display:flex;flex-direction:column;gap:2px;}
+.dqf-scname b{font-size:14px;font-weight:600;color:var(--text);}
+.dqf-scname small{font-size:12px;color:var(--text-3);line-height:1.35;}
+.dqf-scname .dqf-scadd{color:var(--ok,#007F4A);font-weight:500;}
+.dqf-ch-note{font-size:12px;color:var(--text-3);text-align:center;margin-top:-4px;}
 .dqf-lid{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;}
 .dqf-lid .dqf-idlink{text-align:left;}
 .dqf-lid .dqf-idlink{font-weight:700;font-size:14px;color:var(--text);text-decoration-color:rgba(33,37,43,.25);height:auto;}
@@ -4581,6 +4586,10 @@ html:has(#dqFunnel:not([hidden])) #toastContainer{display:none !important;}
 .dqf-rv2-a span{font-size:12px;color:var(--text-3);}
 .dqf-rv2-c{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--text);}
 .dqf-rv2-c small{font-size:12px;color:var(--text-3);}
+.dqf-rv2-c .dqf-old{text-decoration:none;color:var(--text-2);}
+.dqf-rv2-c .dqf-newcls{background:none;padding:0;color:var(--text);font-weight:600;font-size:14px;}
+.dqf-rv2-c b{font-weight:600;color:var(--text);}
+.dqf-rv2-adds{display:flex;flex-direction:column;gap:3px;}
 .dqf-rv2-f{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 22px 16px;border-top:1px solid var(--border);font-size:13px;color:var(--text-2);}
 .dqf-rv2-f b{color:var(--text);}
 .dqf-rv2-f .dqf-pg{display:flex;align-items:center;gap:8px;}
@@ -15981,6 +15990,8 @@ function pwGateToggleVisibility(){
       else if(kind === 'el'){ name = pick(['PS ','School ','Academy ']) + ri(3, 99) + ' ' + pick(['Waterfront','Hamlin Park','Riverside','Lovejoy','Discovery','Herman Badillo']); cur = pick(['','Commercial','Other']); prop = 'Elementary School'; }
       else { name = pick(['Bennett','Riverside','Lafayette','Hutchinson Central','East','South Park','McKinley']) + ' ' + pick(['High School','Middle School','Academy']); cur = pick(['','Commercial','Other']); prop = 'Secondary School'; }
       var r = { id:locId(), ext:extId(), addr:ri(10, 2400) + ' ' + st[0], city:'Buffalo, NY ' + st[1], name:name, cur:cur, prop:prop,
+        curName: rnd() < .45 ? '' : pick(['Residence','Rear unit','Main building','Commercial space','Unit A']),
+        phone:'(716) ' + ri(200, 989) + '-' + ri(1000, 9999), email: rnd() < .7 ? name.toLowerCase().replace(/[^a-z]+/g, '') .slice(0, 14) + '@example.org' : '', contact: rnd() < .6 ? pick(['Director','Principal','Owner','Office manager']) : '',
         src: kind === 'cc' ? { name:'NYS OCFS Child Care Facilities', short:'NYS OCFS', date:'Sep 2026' } : { name:'NYSED School Directory', short:'NYSED', date:'Aug 2026' }, state:null };
       if(i >= 41){ r.applied = i % 2 ? 'ignored' : 'accepted'; r.state = r.applied; r.appliedOn = 'Nov 18, 2026'; }
       out.push(r);
@@ -16074,8 +16085,7 @@ function pwGateToggleVisibility(){
     if(S.phase === 'choose') return logoSvg()
       + '<button type="button" class="dqf-back" data-a="close">' + I.back + 'Back to Inventory</button>'
       + '<div class="dqf-ov">Data quality checks</div><p class="dqf-rail-note">Pick a check to start. Each one is its own short review, and you can come back for the others any time.</p>'
-      + '<div class="dqf-rail-foot"><small>Checks last ran ' + (typeof dqLastRun === 'function' ? dqLastRun() : 'today') + '. Nothing changes in your inventory until you apply.</small>'
-      + '<button type="button" class="dqf-help" data-a="help">' + I.chat + 'Talk to an expert</button></div>';
+      + '<div class="dqf-rail-foot"><small>Checks last ran ' + (typeof dqLastRun === 'function' ? dqLastRun() : 'today') + '. Nothing changes in your inventory until you apply.</small></div>';
     var c = CHECKS[S.check];
     var steps = c.steps.map(function(st, i){
       var isRev = st.key === 'review', p = isRev ? 0 : pend(st.key).length, n = isRev ? 0 : live(st.key).length;
@@ -16087,14 +16097,13 @@ function pwGateToggleVisibility(){
       + '<button type="button" class="dqf-back" data-a="close">' + I.back + 'Back to Inventory</button>'
       + '<button type="button" class="dqf-allchecks" data-a="choose"><span class="dqf-allchecks-ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.4" y="2.4" width="4.6" height="4.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="2.4" width="4.6" height="4.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="2.4" y="9" width="4.6" height="4.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="4.6" height="4.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="dqf-allchecks-t"><b>All data quality checks</b><small>Switch to another check</small></span></button>'
       + '<div class="dqf-ov">' + esc(checkTitle(S.check)) + '</div><ol class="dqf-steps">' + steps + '</ol>'
-      + '<div class="dqf-rail-foot"><small>Check last ran ' + (typeof dqLastRun === 'function' ? dqLastRun() : 'today') + '. Nothing changes in your inventory until you apply.</small>'
-      + '<button type="button" class="dqf-help" data-a="help">' + I.chat + 'Talk to an expert</button></div>';
+      + '<div class="dqf-rail-foot"><small>Check last ran ' + (typeof dqLastRun === 'function' ? dqLastRun() : 'today') + '. Nothing changes in your inventory until you apply.</small></div>';
   }
   // overall tracker, separate from the step rail
   function trackerHtml(){
     var items = ORDER.map(function(ck){
       var p = checkPend(ck), d = checkDecided(ck), n = checkLive(ck).length;
-      var st = !n ? '<span class="dqf-tag ok"><i></i>Done</span>' : d && !p ? '<span class="dqf-tag brand"><i></i>Ready to apply</span>' : '<span class="dqf-tag warn"><i></i>' + nf(p) + ' left</span>';
+      var st = !n ? '<span class="dqf-tag ok"><i></i>Passed</span>' : d && !p ? '<span class="dqf-tag brand"><i></i>Ready to apply</span>' : '<span class="dqf-tag warn"><i></i>' + nf(p) + ' left</span>';
       return '<button type="button" class="dqf-trk-item' + (ck === S.check ? ' is-on' : '') + '" data-check="' + ck + '"' + (ck === S.check ? ' aria-current="true"' : '') + '><span class="dqf-trk-name">' + esc(checkTitle(ck)) + '</span>' + st + '</button>';
     }).join('');
     var left = ORDER.filter(function(ck){ return checkLive(ck).length; }).length;
@@ -16168,8 +16177,8 @@ function pwGateToggleVisibility(){
         + '<td><div class="dqf-mat">' + matBadge(r.curMat) + (r.lead ? '<span class="dqf-tag warn">' + I.warn + 'Review</span>' : '') + '</div></td><td>' + matBadge('Non-Lead') + '</td>'
         + '<td><div class="dqf-basis">' + esc(r.basis) + (r.pre ? '<small>Already classified by Age, but built before ' + BAN + '</small>' : '') + '</div></td><td class="c-act">' + actButtons(sk, r) + '</td>'; };
     } else if(sk === 'sc'){
-      heads = ['Address','Current Property Classification','New Property Classification','Location Name','Source','Action']; cols = ['22%','16%','17%','17%','12%','16%'];
-      rowHtml = function(r){ return '<td>' + addrCell(r, { details:false }) + '</td><td>' + (r.cur ? esc(r.cur) : '<span class="dqf-dash">—</span>') + '</td><td><span class="dqf-newcls">' + esc(r.prop) + '</span></td><td>' + esc(r.name) + '</td>'
+      heads = ['Address','Current Property Classification','New Property Classification','Location Name','Source','Action']; cols = ['18%','14%','17%','22%','13%','16%'];
+      rowHtml = function(r){ return '<td>' + addrCell(r, { details:false }) + '</td><td>' + (r.cur ? esc(r.cur) : '<span class="dqf-dash">—</span>') + '</td><td><span class="dqf-newcls">' + esc(r.prop) + '</span></td><td><div class="dqf-scname"><b>' + esc(r.name) + '</b><small>' + (r.curName ? 'Replaces “' + esc(r.curName) + '”' : 'No current name') + '</small><small class="dqf-scadd">' + scAdds(r).replace(' from the source record', '') + '</small></div></td>'
         + '<td><span class="dqf-src"><a href="#" class="dqf-srclink" data-src="1">' + esc(r.src.short) + '</a>' + tip(r.src.name + ' · ' + r.src.date) + '</span></td><td class="c-act">' + actButtons(sk, r) + '</td>'; };
     } else {
       heads = ['Location ID','Current Address','Suggested Address','Action']; cols = ['18%','28%','28%','26%'];
@@ -16189,6 +16198,10 @@ function pwGateToggleVisibility(){
       if(S.edit === r.id) h += '<tr class="dqf-edit"><td colspan="' + heads.length + '">' + snEditor(r) + '</td></tr>';
     });
     return h + '</tbody></table></div>' + pagerHtml(key, rows.length) + '</div>';
+  }
+  function scAdds(r){
+    var a = ['phone'].concat(r.email ? ['email'] : []).concat(r.contact ? ['1 contact (' + r.contact + ')'] : []);
+    return 'Adds ' + (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]) + ' from the source record';
   }
   function matBadge(m){ var c = /^Lead/.test(m) ? 'b-lead' : /^Non/.test(m) ? 'b-nl' : /^Galv/.test(m) ? 'b-galv' : 'b-unk'; return '<span class="badge ' + c + '">' + esc(m) + '</span>'; }
   function fmtAddr(a){ return a.line1 + (a.line2 ? ', ' + a.line2 : '') + ', ' + a.city + ', ' + a.st + ' ' + a.zip; }
@@ -16237,11 +16250,13 @@ function pwGateToggleVisibility(){
     } else if(ck === 'sc'){
       var acc = live('sc').filter(function(r){ return r.state === 'accepted'; });
       h += totalsHtml([['Property Classification Updates', acc.length, 'brand'], ['Ignored', ign, ''], ['Still pending', pendN, 'warn']]);
-      h += rvList('sc', 'Property Classification Updates', acc, function(r){ return rvLoc(r) + '<span class="dqf-rv2-c"><span class="dqf-old">' + esc(r.cur || '—') + '</span>' + arrow + '<span class="dqf-newcls">' + esc(r.prop) + '</span></span>'; });
+      h += rvList('sc', 'Property Classification Updates', acc, function(r){ return rvLoc(r) + '<span class="dqf-rv2-adds"><span class="dqf-rv2-c"><span class="dqf-old">' + esc(r.cur || '—') + '</span>' + arrow + '<b>' + esc(r.prop) + '</b></span>'
+        + '<span class="dqf-rv2-c"><small>Location name</small><span class="dqf-old">' + esc(r.curName || '—') + '</span>' + arrow + '<b>' + esc(r.name) + '</b></span>'
+        + '<span class="dqf-rv2-c"><small>' + scAdds(r) + '</small></span></span>'; });
     } else {
       var upd = live('sn').filter(function(r){ return r.state === 'approved' || r.state === 'edited'; }), del = live('sn').filter(function(r){ return r.state === 'del'; });
       h += totalsHtml([['Address Updates', upd.length, 'brand'], ['Locations to Delete', del.length, 'crit'], ['Ignored', ign, ''], ['Still pending', pendN, 'warn']]);
-      h += rvList('snu', 'Address Updates', upd, function(r){ return '<span class="dqf-rv2-a"><b>' + esc(r.addr) + '</b><span>' + r.id + '</span></span><span class="dqf-rv2-c">' + arrow + '<b>' + esc(fmtAddr(r.state === 'edited' ? r.editVal : r.sugg)) + '</b><small>' + (r.state === 'edited' ? 'Edited' : 'Suggestion') + '</small></span>'; });
+      h += rvList('snu', 'Address Updates', upd, function(r){ return '<span class="dqf-rv2-a"><b>Location ' + r.id + '</b><span>' + (r.ext ? esc(r.ext) : 'No external ID') + '</span></span><span class="dqf-rv2-c"><span class="dqf-old">' + esc(r.addr) + ', ' + esc(r.city) + '</span>' + arrow + '<b>' + esc(fmtAddr(r.state === 'edited' ? r.editVal : r.sugg)) + '</b><small>' + (r.state === 'edited' ? 'Edited' : 'Suggestion') + '</small></span>'; });
       if(del.length) h += rvList('snd', 'Locations to Delete', del, function(r){ return '<span class="dqf-rv2-a"><b>' + esc(r.addr) + '</b><span>' + r.id + '</span></span><span class="dqf-rv2-c"><span class="dqf-tag crit">Delete location and its assets</span></span>'; }, 'crit');
     }
     return h;
@@ -16260,13 +16275,13 @@ function pwGateToggleVisibility(){
     return '<div class="dqf-head"><div><div class="dqf-head-ov">Data quality review</div><h1>Choose a check to start</h1><p>' + (left ? left + ' of 3 checks need attention. Each one ends with its own Review &amp; Apply step.' : 'All checks are done.') + '</p></div></div>'
       + '<div class="dqf-choose">' + ORDER.map(function(ck){
         var n = checkLive(ck).length, p = checkPend(ck), d = checkDecided(ck), c = CHECKS[ck];
-        var st = !n ? '<span class="dqf-tag ok"><i></i>Done</span>' : d ? '<span class="dqf-tag brand"><i></i>In progress · ' + nf(d) + ' decided</span>' : '<span class="dqf-tag warn"><i></i>Needs attention</span>';
+        var st = !n ? '<span class="dqf-tag ok"><i></i>Passed</span>' : d ? '<span class="dqf-tag brand"><i></i>In progress · ' + nf(d) + ' decided</span>' : ck === 'sn' ? '<span class="dqf-tag crit"><i></i>Failed</span>' : '<span class="dqf-tag warn"><i></i>Needs attention</span>';
         var steps = c.steps.map(function(x){ return x.name; }).join(' · ');
         return '<section class="dqf-card dqf-ch"><div class="dqf-ch-top"><h2>' + esc(checkTitle(ck)) + '</h2>' + st + '</div>'
           + '<p>' + CHECK_DESC[ck] + '</p>'
           + '<div class="dqf-ch-n"><b class="num">' + nf(p) + '</b><span>' + (p === 1 ? c.noun[0] : c.noun[1]) + ' to review</span></div>'
           + '<div class="dqf-ch-steps">' + c.steps.length + ' steps: ' + steps + '</div>'
-          + '<div class="dqf-ch-f"><button type="button" class="b ' + (n ? 'b-p' : 'b-s') + '" data-start="' + ck + '"' + (n ? '' : ' disabled') + '>' + (!n ? 'Nothing to review' : d ? 'Continue' : 'Start') + (n ? I.next : '') + '</button></div></section>';
+          + '<div class="dqf-ch-f"><button type="button" class="b ' + (n ? 'b-p' : 'b-s') + '" data-start="' + ck + '">' + (!n ? 'Open' : d ? 'Continue' : 'Start') + I.next + '</button></div>' + (!n ? '<small class="dqf-ch-note">Nothing left to review. Open it to see ignored and previously updated records.</small>' : '') + '</section>';
       }).join('') + '</div>';
   }
   function bodyProcessing(){
@@ -16304,7 +16319,7 @@ function pwGateToggleVisibility(){
   }
   function bannerHtml(){
     var st = CHECKS[S.check].steps[S.step];
-    if(st.key === 'sc') return '<div class="dqf-card dqf-edge"><span class="dqf-edge-ico">' + I.infoL + '</span><div><b>These matches come from the records we have</b><span>We compare your addresses with state education and childcare licensing records. Review your own records and local listings too, so your LCRI sampling plan includes every school and childcare site you serve.</span></div></div>';
+    if(st.key === 'sc') return '<div class="dqf-card dqf-edge"><span class="dqf-edge-ico">' + I.infoL + '</span><div><b>These matches come from the records we have</b><span>We compare your addresses with public school and childcare licensing records. Sources vary by state. Review your own records and local listings too, so your LCRI sampling plan includes every school and childcare site you serve.</span></div></div>';
     if(!st.banner) return '';
     return '<div class="dqf-card dqf-edge"><span class="dqf-edge-ico">' + I.infoL + '</span><div><span class="dqf-edge-txt">' + st.banner + '</span></div></div>';
   }
@@ -16356,7 +16371,7 @@ function pwGateToggleVisibility(){
     confirmDlg({
       title: acc ? verb + ' ' + plural(n, 'suggestion', 'suggestions') + '?' : 'Ignore ' + plural(n, 'record', 'records') + '?',
       list: listPreview(rows, line),
-      note: acc ? 'Nothing changes in your inventory until you click Apply Changes on the final step. You can undo any of these before then.' : 'Once applied, ignored records move to the Ignored tab and aren’t flagged again unless their source data changes.',
+      note: acc ? (sk === 'sc' ? 'Accepting also replaces each Location Name with the matched facility name and adds the phone, email and contacts from the source record. ' : '') + 'Nothing changes in your inventory until you click Apply Changes on the final step. You can undo any of these before then.' : 'Once applied, ignored records move to the Ignored tab and aren’t flagged again unless their source data changes.',
       ack: acc ? 'I’ve checked these suggestions and they look right' : 'I’ve checked that these should be ignored',
       ok: (acc ? verb : 'Ignore') + ' ' + nf(n),
       onOk: function(){
@@ -16425,7 +16440,7 @@ function pwGateToggleVisibility(){
     if((t = e.target.closest('[data-a="close"]'))){ close(); return; }
     if((t = e.target.closest('[data-a="help"]'))){ showSnack('A 120Water data specialist will reach out within one business day.'); return; }
     if((t = e.target.closest('[data-a="choose"]'))){ choose(); return; }
-    if((t = e.target.closest('[data-start]'))){ if(!t.disabled) startCheck(t.getAttribute('data-start')); return; }
+    if((t = e.target.closest('[data-start]'))){ var sc0 = t.getAttribute('data-start'); if(!checkLive(sc0).length) stepKeys(sc0).forEach(function(k){ S.tab[k] = rowsOf(k).some(function(r){ return r.applied === 'ignored'; }) ? 'ignored' : 'updated'; }); startCheck(sc0); return; }
     if((t = e.target.closest('[data-check]'))){ startCheck(t.getAttribute('data-check')); return; }
     if((t = e.target.closest('[data-gostep]'))){ if(!t.disabled) go(S.check, Number(t.getAttribute('data-gostep'))); return; }
     if((t = e.target.closest('[data-dqopen]'))){
