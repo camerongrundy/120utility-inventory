@@ -3211,7 +3211,8 @@ html:has(.geo-flyout-bg.open),html:has(.prog-modal-bg.open),html:has(.modal-bg.o
 .sl-lbl{display:flex;align-items:center;gap:5px;}
 .sl-help{position:relative;display:inline-grid;place-items:center;color:var(--text-3);cursor:help;border-radius:50%;}
 .sl-help:hover,.sl-help:focus-visible{color:var(--brand);outline:none;}
-.sl-help::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);width:240px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--border);box-shadow:0 8px 24px rgba(16,24,40,.14);font-size:12px;font-weight:400;line-height:1.45;color:var(--text-2);text-transform:none;letter-spacing:0;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .2s cubic-bezier(.22,1,.36,1);z-index:30;}
+.as-sum .sl-help::after{width:320px;}
+.sl-help::after{white-space:pre-line;content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);width:240px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--border);box-shadow:0 8px 24px rgba(16,24,40,.14);font-size:12px;font-weight:400;line-height:1.45;color:var(--text-2);text-transform:none;letter-spacing:0;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .2s cubic-bezier(.22,1,.36,1);z-index:30;}
 .sl-help:hover::after,.sl-help:focus-visible::after{opacity:1;transform:translateX(-50%);}
 .infra-grid{display:grid;grid-template-columns:minmax(96px,.9fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.9fr);gap:12px 14px;align-items:center;}
 .infra-h{font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;}
@@ -4465,7 +4466,7 @@ body,.app-shell,.app-main,.page-banner{background:var(--bg);}
 #widgetsRow .is-stacked #donutWrap{align-self:center !important;}
 #donutWrap .donut-center-val{font-size:calc(var(--dz,150px) * .165) !important;font-weight:600 !important;letter-spacing:-.01em !important;}
 #donutWrap .donut-center-sub{font-size:14px !important;font-weight:400 !important;text-transform:none !important;letter-spacing:0 !important;color:var(--text-3) !important;margin-top:2px !important;max-width:none !important;}
-#widgetsRow .is-stacked #matLegend{width:100% !important;margin:0 !important;grid-template-columns:10px minmax(0,1fr) auto 44px !important;column-gap:12px !important;row-gap:2px !important;}
+#widgetsRow .is-stacked #matLegend{width:100% !important;max-width:300px !important;margin:0 auto !important;grid-template-columns:10px minmax(0,1fr) auto 44px !important;column-gap:12px !important;row-gap:2px !important;}
 #widgetsRow .is-stacked #matLegend .mat-leg-item{padding:4px 0 !important;}
 #widgetsRow .is-stacked #matLegend .mat-dot{width:10px;height:10px;}
 #widgetsRow .is-stacked #matLegend .mat-lbl{font-size:15px !important;font-weight:400 !important;color:var(--text) !important;}
@@ -5513,13 +5514,14 @@ html.pw-locked #pwGate{display:grid;}
   <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Support</a>
   <span style="margin-left:auto;">© 2026 120Water. All rights reserved.</span>
 </footer>
+<script>/* keep the footer inside the main column so the sticky sidebar never gets pushed when the page bottoms out (e.g. at 80% zoom) */(function(){var f=document.currentScript.previousElementSibling,m=document.querySelector('.app-main');if(f&&f.tagName==='FOOTER'&&m){m.appendChild(f);f.style.marginTop='auto';}})();</script>
 
 <script>
 // ── DATA ──
 const TOTAL=34215,IN_SERVICE=22847;
 const MSEGS=[
   {key:'lead',color:'#D70049',lbl:'Lead',count:914},
-  {key:'galv',color:'#FFBF00',lbl:'Galvanized',count:228},
+  {key:'galv',color:'#FFBF00',lbl:'Galvanized (GRR)',count:228},
   {key:'nl',  color:'#2ECCFF',lbl:'Non-Lead',count:14851},
   {key:'unk', color:'#294088',lbl:'Material Unknown',count:6854},
 ];
@@ -11107,8 +11109,8 @@ function pwGateToggleVisibility(){
   ];
   var MATERIAL_LABEL_TO_CLS = {};
   MATERIAL_OPTS.forEach(function(p){ MATERIAL_LABEL_TO_CLS[p[0]] = p[1]; });
-  var VERIFY_METHOD_OPTS = ['Visual Inspection at the Meter Pit','Visual Inspection at/inside Building','Mechanical Excavation','Vacuum Excavation','Customer Self-Identification','CCTV Inspection at Curb Box - Internal','CCTV Inspection at Curb Box - External','Other'];
-  var CLASSIFICATION_OPTS = ['Visual Inspection','Documentation Review','Predictive Model','Self-Certification','Other'];
+  var VERIFY_METHOD_OPTS = ['Visual','Visual-Excavation','Visual-Meter','Visual-Swab','Customer Self-Report','Other'];
+  var CLASSIFICATION_OPTS = ['Records Review','Visual','Visual-Excavation','Visual-Meter','Visual-Swab','Age','Statistical Analysis','Customer Self-Report','Other'];
   var YESNO_OPTS = ['Yes','No'];
   var YESNO_UNKNOWN_OPTS = ['Yes','No','Unknown'];
   var CONNECTOR_OPTS = ['Yes','No','Not Known'];
@@ -12151,15 +12153,15 @@ function pwGateToggleVisibility(){
     status: ['In Service','Out of Service','Stubbed','Abandoned','Removed'],
     own: ['System','Customer','Split','Unknown'],
     epa: ['Lead','Galvanized (GRR)','Non-Lead','Material Unknown'],
-    basis: ['Not recorded','Records review','Visual inspection','Excavation','Statistical model','Customer self-report'],
-    pool: ['Not recorded','In validation pool','Excluded','Validated'],
-    visual: ['Not verified','Partially verified','Verified'],
+    basis: ['Not recorded','Records Review','Visual','Visual-Excavation','Visual-Meter','Visual-Swab','Age','Statistical Analysis','Customer Self-Report','Other'],
+    pool: ['Included','Excluded','N/A'],
+    visual: ['Not Visually Verified','Partially Verified','Fully Verified'],
     lcr: ['--','1','2','3','4','5'],
     conn: ['Yes','No','Not Known'],
     connMat: ['None','Lead','Galvanized','Copper','Unknown'],
     yn: ['Yes','No','Unknown'],
     diam: ['3/4"','1"','1 1/2"','2"','Unknown'],
-    method: ['Not recorded','Visual inspection','Excavation','Hydrovac','CCTV','Customer self-report','Records review'],
+    method: ['Not recorded','Visual','Visual-Excavation','Visual-Meter','Visual-Swab','Customer Self-Report','Other'],
     sys: ['Lead','Galvanized Iron/Steel - Requiring Replacement','Non-Lead - Copper','Non-Lead - HDPE','Non-Lead - PEX','Non-Lead - PVC','Unknown - Material Unknown'],
     cust: ['Lead','Galvanized Iron/Steel - No Lead Contact','Galvanized Iron/Steel - Requiring Replacement','Non-Lead - Copper','Non-Lead - HDPE','Non-Lead - PEX','Unknown - Material Unknown'],
     programs: ['--','2026 High Priority Verification','Q3 Field Verification','Schools & Childcare Sampling','Customer Self-Report Campaign'],
@@ -12203,8 +12205,8 @@ function pwGateToggleVisibility(){
       install: (h % 3 === 0) ? 'Unknown' : String(yr),
       basis: slPick(SL_OPTS.basis, h, 2),
       pool: slPick(SL_OPTS.pool, h, 3),
-      visual: (slPick(SL_OPTS.basis, h, 2) === 'Visual inspection') ? 'Verified' : slPick(SL_OPTS.visual, h, 4),
-      verifDate: ((h % 4 === 0) || slPick(SL_OPTS.basis, h, 2) === 'Visual inspection') ? '2025-06-12' : '',
+      visual: (slPick(SL_OPTS.basis, h, 2) === 'Visual') ? 'Fully Verified' : slPick(SL_OPTS.visual, h, 4),
+      verifDate: ((h % 4 === 0) || slPick(SL_OPTS.basis, h, 2) === 'Visual') ? '2025-06-12' : '',
       desc: 'Domestic water service',
       sysInstall: String(yr), sysDiam: slPick(SL_OPTS.diam, h, 5), sysPrevLead: slPick(SL_OPTS.yn, h, 6), sysSolder: slPick(SL_OPTS.yn, h, 7),
       sysBasis: slPick(SL_OPTS.basis, h, 8), sysMethod: slPick(SL_OPTS.method, h, 9),
@@ -12278,15 +12280,15 @@ function pwGateToggleVisibility(){
         x[p + 'BasisNotes'] = x[p + 'BasisNotes'] || ''; x[p + 'VerifDate'] = x[p + 'VerifDate'] || (x[p + 'Method'] && x[p + 'Method'] !== 'Not recorded' ? '2025-06-12' : '');
         x[p + 'By'] = x[p + 'By'] || (x[p + 'VerifDate'] ? 'Dana Whitfield' : ''); x[p + 'AfterBan'] = x[p + 'AfterBan'] || (Number(x[p + 'Install']) > 1986 ? 'Yes' : (x[p + 'Install'] === 'Unknown' ? 'Unknown' : 'No'));
         x[p + 'Removal'] = x[p + 'Removal'] || ''; x[p + 'Depth'] = x[p + 'Depth'] || String(4 + ((h >>> (k + 2)) % 3)) + '.5';
-        x[p + 'DiamGt2'] = x[p + 'DiamGt2'] || 'No'; x[p + 'Visual'] = x[p + 'Visual'] || (x[p + 'Method'] === 'Visual inspection' || x[p + 'Method'] === 'Excavation' ? 'Yes' : 'No'); x[p + 'Notes'] = x[p + 'Notes'] || '';
+        x[p + 'DiamGt2'] = x[p + 'DiamGt2'] || 'No'; x[p + 'Visual'] = x[p + 'Visual'] || (/^Visual/.test(x[p + 'Method'] || '') ? 'Yes' : 'No'); x[p + 'Notes'] = x[p + 'Notes'] || '';
       });
       x.custSolder = undefined;
       x.leadSolder = x.sysSolder; x.otherLead = 'No';
-      x.fittings = (h % 3 === 0) ? 'Yes' : 'Unknown'; x.fitMat = (h % 3 === 0) ? slPick(['Brass','Copper','Lead'], h, 30) : 'Unknown'; x.fitMethod = (h % 3 === 0) ? 'Excavation' : 'Not recorded'; x.fitDate = (h % 3 === 0) ? '2024-09-18' : ''; x.fitBy = (h % 3 === 0) ? 'Great Lakes Pipe & Utility' : '';
+      x.fittings = (h % 3 === 0) ? 'Yes' : 'Unknown'; x.fitMat = (h % 3 === 0) ? slPick(['Brass','Copper','Lead'], h, 30) : 'Unknown'; x.fitMethod = (h % 3 === 0) ? 'Visual-Excavation' : 'Not recorded'; x.fitDate = (h % 3 === 0) ? '2024-09-18' : ''; x.fitBy = (h % 3 === 0) ? 'Great Lakes Pipe & Utility' : '';
       x.unableVerify = 'No'; x.unableVerifyReason = ''; x.unableReplace = 'No'; x.unableReplaceReason = '';
       x.commSent = (h % 3 === 2) ? 'No' : 'Yes'; x.commLastSent = (h % 3 === 2) ? '' : '2026-03-04';
       x.conns = (r.conn === 'Yes') ? [
-        { id:'CN-' + r.id + '-0001-GOOSENECK-STREETSIDE', cls: r.epaCls === 'nl' ? 'Non-Lead' : x.connMat === 'Lead' ? 'Lead' : x.connMat === 'Galvanized' ? 'Galvanized (GRR)' : 'Non-Lead', mat: r.epaCls === 'nl' ? 'Copper connector' : x.connMat === 'Lead' ? 'Lead gooseneck' : x.connMat === 'Galvanized' ? 'Galvanized connector' : 'Copper connector', ext:'GN-' + String(h % 90000 + 10000), method:'Excavation', date:'2024-09-18', by:'Great Lakes Pipe & Utility', notes:'', primary:'Yes' }
+        { id:'CN-' + r.id + '-0001-GOOSENECK-STREETSIDE', cls: r.epaCls === 'nl' ? 'Non-Lead' : x.connMat === 'Lead' ? 'Lead' : x.connMat === 'Galvanized' ? 'Galvanized (GRR)' : 'Non-Lead', mat: r.epaCls === 'nl' ? 'Copper connector' : x.connMat === 'Lead' ? 'Lead gooseneck' : x.connMat === 'Galvanized' ? 'Galvanized connector' : 'Copper connector', ext:'GN-' + String(h % 90000 + 10000), method:'Visual-Excavation', date:'2024-09-18', by:'Great Lakes Pipe & Utility', notes:'', primary:'Yes' }
       ].concat(h % 2 ? [{ id:'CN-' + r.id + '-0002-PIGTAIL', cls:'Material Unknown', mat:'Unknown', ext:'', method:'Not recorded', date:'', by:'', notes:'Second connector noted on 1962 tap card.', primary:'No' }] : []) : [];
     })(r.x);
     if(SL_OVR[r.id]) SL_OVR[r.id](r.x, r);
@@ -12299,11 +12301,11 @@ function pwGateToggleVisibility(){
   var SL_OVR = {
     '25474001': function(x, r){
       Object.assign(x, {
-        install:'1924', basis:'Excavation', pool:'Validated', desc:'Domestic water service with a lead gooseneck at the main.',
-        sysInstall:'1924', sysBasis:'Excavation', sysBasisNotes:'Potholed at the curb stop, 4.5 ft deep', sysMethod:'Excavation', sysVerifDate:'2026-05-14', sysBy:'Dana Whitfield', sysVisual:'Yes', sysDiam:'3/4"', sysPrevLead:'No', sysAfterBan:'No', sysDepth:'4.5', sysNotes:'Wiped joint at the curb stop.',
-        custInstall:'1924', custBasis:'Visual inspection', custBasisNotes:'Seen at the basement meter', custMethod:'Visual inspection', custVerifDate:'2026-05-14', custBy:'Dana Whitfield', custVisual:'Yes', custDiam:'3/4"', custPrevLead:'No', custAfterBan:'No', custDepth:'4.0', custNotes:'',
-        leadSolder:'Yes', otherLead:'No', fittings:'Yes', fitMat:'Lead', fitMethod:'Excavation', fitDate:'2026-05-14', fitBy:'Dana Whitfield',
-        conns:[{ id:'CN-25474001-0001-GOOSENECK-MAIN', cls:'Lead', mat:'Lead gooseneck', ext:'GN-55102', method:'Excavation', date:'2026-05-14', by:'Dana Whitfield', notes:'18 in. gooseneck at the main tap.', primary:'Yes' }],
+        install:'1924', basis:'Visual-Excavation', pool:'N/A', desc:'Domestic water service with a lead gooseneck at the main.',
+        sysInstall:'1924', sysBasis:'Visual-Excavation', sysBasisNotes:'Potholed at the curb stop, 4.5 ft deep', sysMethod:'Visual-Excavation', sysVerifDate:'2026-05-14', sysBy:'Dana Whitfield', sysVisual:'Yes', sysDiam:'3/4"', sysPrevLead:'No', sysAfterBan:'No', sysDepth:'4.5', sysNotes:'Wiped joint at the curb stop.',
+        custInstall:'1924', custBasis:'Visual', custBasisNotes:'Seen at the basement meter', custMethod:'Visual', custVerifDate:'2026-05-14', custBy:'Dana Whitfield', custVisual:'Yes', custDiam:'3/4"', custPrevLead:'No', custAfterBan:'No', custDepth:'4.0', custNotes:'',
+        leadSolder:'Yes', otherLead:'No', fittings:'Yes', fitMat:'Lead', fitMethod:'Visual-Excavation', fitDate:'2026-05-14', fitBy:'Dana Whitfield',
+        conns:[{ id:'CN-25474001-0001-GOOSENECK-MAIN', cls:'Lead', mat:'Lead gooseneck', ext:'GN-55102', method:'Visual-Excavation', date:'2026-05-14', by:'Dana Whitfield', notes:'18 in. gooseneck at the main tap.', primary:'Yes' }],
         unableVerify:'No', unableReplace:'No', commSent:'Yes', commLastSent:'2026-06-02',
         prop:'Single Family Residence', sensitive:'Yes', disadv:'Yes', yearBuilt:'1922', persons:'4', locName:'Crescent Ave Residence', mailSame:'Yes',
         pcName:'Angela Morris', pcMethod:'Phone call', pcLang:'English', pcPhone:'(716) 555-0142', pcAlt:'', pcEmail:'a.morris@example.com',
@@ -12341,14 +12343,14 @@ function pwGateToggleVisibility(){
       ];
     },
     '25474842': function(x){
-      Object.assign(x, { install:'1998', basis:'Records review', pool:'Not recorded',
-        sysInstall:'1998', sysBasis:'Records review', sysBasisNotes:'1998 tap card lists HDPE on the system side', sysMethod:'Records review', sysVerifDate:'', sysBy:'', sysVisual:'No',
+      Object.assign(x, { install:'1998', basis:'Records Review', pool:'Included',
+        sysInstall:'1998', sysBasis:'Records Review', sysBasisNotes:'1998 tap card lists HDPE on the system side', sysMethod:'Records Review', sysVerifDate:'', sysBy:'', sysVisual:'No',
         custInstall:'Unknown', custBasis:'Not recorded', custBasisNotes:'', custMethod:'Not recorded', custVerifDate:'', custBy:'', custVisual:'No',
         unableVerify:'No', unableReplace:'No',
         activities:[{ kind:'verify', title:'Records review', detail:'1998 tap card lists HDPE on the system side. Customer side not stated.', date:'Feb 2, 2025', by:'Data import', status:'Completed' }] });
     },
     '25474840': function(x){
-      Object.assign(x, { install:'Unknown', basis:'Not recorded', pool:'Not recorded',
+      Object.assign(x, { install:'Unknown', basis:'Not recorded', pool:'Included',
         sysInstall:'Unknown', sysBasis:'Not recorded', sysBasisNotes:'', sysMethod:'Not recorded', sysVerifDate:'', sysBy:'', sysVisual:'No',
         custInstall:'Unknown', custBasis:'Not recorded', custBasisNotes:'', custMethod:'Not recorded', custVerifDate:'', custBy:'', custVisual:'No',
         unableVerify:'No', unableReplace:'No', conns:[],
@@ -12366,10 +12368,16 @@ function pwGateToggleVisibility(){
     if(c[1] === 'galv' && c[0] === 'nl') return 'Non-Lead';
     return 'Material Unknown';
   }
+  // Validation pool: N/A for unknown/lead/GRR; Excluded when both sides non-lead and basis is visual or age; otherwise Included
+  function slPoolFor(r){
+    var x = r.x || slExtra(r);
+    if(r.epaCls !== 'nl') return 'N/A';
+    return /^Visual|^Age/.test(x.basis || '') ? 'Excluded' : 'Included';
+  }
   function slRecalc(r, seedOnly){
     var x = r.x || slExtra(r);
     var v = [x.sysVisual === 'Yes', x.custVisual === 'Yes'];
-    x.visual = v[0] && v[1] ? 'Verified' : (v[0] || v[1]) ? 'Partially verified' : 'Not verified';
+    x.visual = v[0] && v[1] ? 'Fully Verified' : (v[0] || v[1]) ? 'Partially Verified' : 'Not Visually Verified';
     var ds = [x.sysVisual === 'Yes' ? x.sysVerifDate : '', x.custVisual === 'Yes' ? x.custVerifDate : ''].filter(Boolean).sort();
     x.verifDate = ds.length ? ds[ds.length - 1] : '';
     if(!seedOnly){
@@ -12424,7 +12432,7 @@ function pwGateToggleVisibility(){
         ['x.unableReplace','Unable to replace','select','yesno'], ['x.unableReplaceReason','Unable to replace reason','select','urReason'],
         ['x.commSent','Inventory communication sent','select','yesno'], ['x.commLastSent','Last sent on','date']
       ]},
-      sys: { title:'System-owned service line', help:'The part of the line the water system owns, usually from the main to the curb stop.', fields:[
+      sys: { title:'System-owned service line', help:'The utility-owned portion of the service line, generally runs from the water main in the street to the property line.', fields:[
         ['sys','Material','select','sys',{accent:true}], ['x.sysInstall','Installation date','year'],
         ['x.sysBasis','Classification basis','select','basis'], ['x.sysMethod','Verification method','select','method',{verif:'x.sysVerifDate'}]
       ], more:[
@@ -12433,9 +12441,9 @@ function pwGateToggleVisibility(){
         ['x.sysAfterBan','Installed after lead ban?','select','yn'], ['x.sysRemoval','Removal date','date'],
         ['x.sysPrevLead','Previously lead','select','yn'], ['x.sysDepth','Depth (ft)','text'],
         ['x.sysDiam','Diameter','select','diam'], ['x.sysDiamGt2','Diameter greater than 2"?','select','yn'],
-        ['x.sysVisual','Is visually verified','select','yn'], ['x.sysNotes','Notes','textarea',null,{full:true}]
+        ['x.sysVisual','Is visually verified','select','yesno'], ['x.sysNotes','Notes','textarea',null,{full:true}]
       ]},
-      cust: { title:'Customer-owned service line', help:'The part of the line the property owner owns, usually from the curb stop into the building.', fields:[
+      cust: { title:'Customer-owned service line', help:'The privately owned portion of the service line, generally runs from the property line into the building.', fields:[
         ['cust','Material','select','cust',{accent:true}], ['x.custInstall','Installation date','year'],
         ['x.custBasis','Classification basis','select','basis'], ['x.custMethod','Verification method','select','method',{verif:'x.custVerifDate'}]
       ], more:[
@@ -12444,9 +12452,9 @@ function pwGateToggleVisibility(){
         ['x.custAfterBan','Installed after lead ban?','select','yn'], ['x.custRemoval','Removal date','date'],
         ['x.custPrevLead','Previously lead','select','yn'], ['x.custDepth','Depth (ft)','text'],
         ['x.custDiam','Diameter','select','diam'], ['x.custDiamGt2','Diameter greater than 2"?','select','yn'],
-        ['x.custVisual','Is visually verified','select','yn'], ['x.custNotes','Notes','textarea',null,{full:true}]
+        ['x.custVisual','Is visually verified','select','yesno'], ['x.custNotes','Notes','textarea',null,{full:true}]
       ]},
-      fit: { title:'Fittings', help:'Couplings, valves and other fittings along the line. Lead fittings are reported separately from the pipe material.', fields:[
+      fit: { title:'Fittings', help:'Any component used to join pipe lengths, route direction, or control water flow and volume. Includes couplings, elbows, manifolds, and valves.', fields:[
         ['x.fittings','Fittings','select','yn'], ['x.fitMat','Material','select','fitMat'],
         ['x.fitMethod','Verification method','select','method',{verif:'x.fitDate'}]
       ], more:[
@@ -12474,7 +12482,7 @@ function pwGateToggleVisibility(){
       ]},
       lprofile: { title:'Profile', fields:[
         ['x.prop','Property classification','select','prop'], ['x.sensitive','Sensitive population','select','yesno'],
-        ['lcr','LCRI sampling tier','select','lcr',{help:'The Lead and Copper Rule Improvements (LCRI) sampling tier for this location. It sets the priority for tap sampling.'}],
+        ['lcr','LCRI sampling tier','select','lcr'],
         ['x.disadv','Disadvantaged community','select','yn'],
         ['x.bldSolder','Building plumbing contains lead solder','select','yn']
       ], more:[
@@ -12552,7 +12560,7 @@ function pwGateToggleVisibility(){
   function slVerifOn(d, method){
     if(!method || !d) return '';
     var dt = new Date(d + 'T12:00:00'); if(isNaN(dt)) return '';
-    return '<span class="sl-verif-on">Last verified on ' + dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) + '</span>';
+    return '<span class="sl-verif-on">Last verified ' + dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) + '</span>';
   }
   function slFieldHtml(r, f, cardKey, editing){
     var o = f[4] || {};
@@ -12618,7 +12626,7 @@ function pwGateToggleVisibility(){
   }
   function slConnHtml(r){
     var x = slExtra(r);
-    return slCardShell(r, 'conn', 'Connectors <span class="sl-help" tabindex="0" role="img" aria-label="Short flexible pipes, like goosenecks and pigtails, that join the service line to the main. Lead connectors must be replaced under LCRI." data-tip="Short flexible pipes, like goosenecks and pigtails, that join the service line to the main. Lead connectors must be replaced under LCRI.">' + SL_HELP + '</span>', function(editing){
+    return slCardShell(r, 'conn', 'Connectors <span class="sl-help" tabindex="0" role="img" aria-label="Also known as a gooseneck or pigtail, a short flexible pipe (up to 3 ft.) generally connecting the service piping to the main." data-tip="Also known as a gooseneck or pigtail, a short flexible pipe (up to 3 ft.) generally connecting the service piping to the main.">' + SL_HELP + '</span>', function(editing){
       var present = '<div class="sl-grid">' + slFieldHtml(r, ['conn','Connector present?','select','conn'], 'conn', editing) + '</div>';
       if(editing){
         return present + '<div class="cn-list" id="cnEditList">' + (x.conns || []).map(function(c, i){ return slConnEditBlock(r, c, i); }).join('') + '</div>'
@@ -12652,10 +12660,10 @@ function pwGateToggleVisibility(){
       + '';
     return '<section class="sl-card as-sum" data-cardkey="asum"><div class="sl-card-head"><h4>Summary</h4><span class="sl-muted as-sum-lock">' + SL_LOCK + 'System calculated</span></div>'
       + '<div class="loc-addrs">'
-      + '<div class="loc-addr"><div class="loc-sub">EPA material classification' + tip('Calculated from the system-owned and customer-owned materials. Change those below to update it.') + '</div><div class="as-sum-badge">' + badgeHtml(escapeHtml(r.epa || 'Material Unknown'), r.epaCls) + '</div></div>'
-      + '<div class="loc-addr"><div class="loc-sub">EPA classification basis' + tip('How the EPA classification was determined, based on the system-owned and customer-owned records.') + '</div><div class="as-sum-val"><b>' + escapeHtml(slDisplay(r, ['x.basis','','select','basis'])) + '</b></div></div>'
-      + '<div class="loc-addr"><div class="loc-sub">Visually verified' + tip('Whether someone has physically seen the pipe on each side of the line. Set when a verification is recorded with Verify Asset.') + '</div><div class="as-sum-val"><b>' + escapeHtml(x.visual || 'Not verified') + '</b><span class="as-sum-when">' + (vd ? 'Last verified ' + escapeHtml(vd) : 'No verification recorded') + '</span></div></div>'
-      + '<div class="loc-addr"><div class="loc-sub">Non-lead validation pool' + tip('Whether this line is in the random sample LCRI uses to check that non-lead records are right. Lines in the pool need a field verification.') + '</div><div class="as-sum-val">' + (x.pool === 'In validation pool' ? '<span class="loc-tag warn">In validation pool</span>' : '<b>' + escapeHtml(x.pool || 'Not recorded') + '</b>') + '</div></div>'
+      + '<div class="loc-addr"><div class="loc-sub">EPA Material Classification' + tip('Calculated based on the system- and customer-owned materials.') + '</div><div class="as-sum-badge">' + badgeHtml(escapeHtml(r.epa || 'Material Unknown'), r.epaCls) + '</div></div>'
+      + '<div class="loc-addr"><div class="loc-sub">EPA Classification Basis' + tip('Calculated based on the system- and customer-owned classification basis.') + '</div><div class="as-sum-val"><b>' + escapeHtml(slDisplay(r, ['x.basis','','select','basis'])) + '</b></div></div>'
+      + '<div class="loc-addr"><div class="loc-sub">Visual Verification' + tip('System-calculated based on each segment’s material and Classification Basis or Verification Method (Visual, Visual-Excavation, Visual-Meter, or Visual-Swab):\n• Fully Verified: Both sides meet these criteria.\n• Partially Verified: Only one side meets these criteria.\n• Not Visually Verified: Neither side meets these criteria.') + '</div><div class="as-sum-val"><b>' + escapeHtml(x.visual || 'Not Visually Verified') + '</b><span class="as-sum-when">' + (vd ? 'Last verified ' + escapeHtml(vd) : 'No verification recorded') + '</span></div></div>'
+      + '<div class="loc-addr"><div class="loc-sub">Validation Pool Status' + tip('Indicates post-2027 EPA validation pool eligibility. Automatically set to Excluded when materials on both sides (System-Owned and Customer-Owned) are non-lead and Classification Basis is visual inspection or age. Service lines that are unknown, lead, or galvanized requiring replacement are marked N/A as they are not part of the validation pool.') + '</div><div class="as-sum-val">' + (slPoolFor(r) === 'Included' ? '<span class="loc-tag warn">Included</span>' : '<b>' + slPoolFor(r) + '</b>') + '</div></div>'
       + '</div><div class="loc-tags">' + tags + '</div></section>';
   }
   function slCardShell(r, cardKey, title, body){
@@ -15657,7 +15665,7 @@ function pwGateToggleVisibility(){
           x.history.push({ what:(p === 'sys' ? 'System-owned' : 'Customer-owned') + ' material', detail:(old === 'Unknown - Material Unknown' ? 'Material Unknown' : old || 'Not recorded') + ' → ' + nv, by:d.by + ' (replacement)', when:when, k:p, ov:old || '', nv:nv });
           r[p] = nv; r[p + 'Cls'] = slClsFor(nv);
           x[p + 'Removal'] = d.date; x[p + 'Install'] = d.date.slice(0, 4); x[p + 'PrevLead'] = /^Lead|Galvanized/.test(old || '') ? 'Yes' : x[p + 'PrevLead'];
-          x[p + 'VerifDate'] = d.date; x[p + 'By'] = d.by; x[p + 'Visual'] = 'Yes'; x[p + 'Method'] = 'Excavation'; x[p + 'AfterBan'] = 'Yes';
+          x[p + 'VerifDate'] = d.date; x[p + 'By'] = d.by; x[p + 'Visual'] = 'Yes'; x[p + 'Method'] = 'Visual-Excavation'; x[p + 'AfterBan'] = 'Yes';
           parts.push((p === 'sys' ? 'System-owned → ' : 'Customer-owned → ') + nv.replace('Non-Lead - ', ''));
         });
         var acts = [['flush','Flushing instructions'],['pitcher','Pitcher filter'],['cart','Filter cartridges'],['kit','Sample kit']].filter(function(a){ return d[a[0]] === 'Yes'; }).map(function(a){ return a[1] + ' ' + afFmt(d[a[0] + 'Date']); });
