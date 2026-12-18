@@ -11492,6 +11492,27 @@ function pwGateToggleVisibility(){
     {id:'LOC-26',address:'335 Potomac Ave',city:'Buffalo, NY 14213',propClass:'Single Family Residence',lcrTier:'--',programs:'--'},
     {id:'LOC-27',address:'214 Crescent Ave',city:'Buffalo, NY 14214',propClass:'Single Family Residence',lcrTier:'Tier 1',programs:'2026 High Priority Verification'}
   ];
+  /* More Lead and GRR lines, so filtering the donut to Lead or Galvanized (GRR) fills the table */
+  (function(){
+    var ST = [['Abbott Rd','14220'],['Bailey Ave','14211'],['Clinton St','14206'],['Delaware Ave','14209'],['Elmwood Ave','14222'],['Fillmore Ave','14211'],['Genesee St','14215'],['Hertel Ave','14216'],['Kenmore Ave','14216'],['Lovejoy St','14206'],['Niagara St','14213'],['Richmond Ave','14222'],['Sycamore St','14211'],['Seneca St','14210'],['Grant St','14213'],['Jefferson Ave','14208']];
+    var PROP = ['Single Family Residence','Single Family Residence','Multi-Family Residence','Commercial'];
+    var LEAD_CUST = ['Lead','Lead','Galvanized Iron/Steel - Requiring Replacement','Unknown - Material Unknown','Non-Lead - Copper'];
+    var GRR_CUST = ['Galvanized Iron/Steel - Requiring Replacement','Galvanized Iron/Steel - No Lead Contact','Non-Lead - Copper','Unknown - Material Unknown'];
+    var cls = function(m){ return /^Lead/.test(m) ? 'lead' : /Requiring Replacement/.test(m) ? 'galv' : /^Non-Lead|No Lead Contact/.test(m) ? 'nl' : 'unk'; };
+    function add(i, lead){
+      var st = ST[(i * 7 + (lead ? 3 : 11)) % ST.length], hn = 40 + ((i * 137 + (lead ? 19 : 71)) % 2300);
+      var id = String((lead ? 25478100 : 25479100) + i * 3), loc = 'LOC-' + (lead ? 'L' : 'G') + String(i + 1).padStart(2, '0');
+      var sys = lead ? (i % 6 === 5 ? 'Galvanized Iron/Steel - Requiring Replacement' : 'Lead') : (i % 5 === 4 ? 'Unknown - Material Unknown' : 'Galvanized Iron/Steel - Requiring Replacement');
+      var cust = lead ? (i % 6 === 5 ? 'Lead' : LEAD_CUST[i % LEAD_CUST.length]) : GRR_CUST[i % GRR_CUST.length];
+      if(!lead && cls(sys) !== 'galv' && cls(cust) !== 'galv') cust = 'Galvanized Iron/Steel - Requiring Replacement';
+      mockData.push({ id:id, extId:String(330000 + i * 41 + (lead ? 0 : 7)).padStart(8, '0'), address:hn + ' ' + st[0], city:'Buffalo, NY ' + st[1], status: i % 11 === 10 ? 'Out of Service' : 'In Service', lcr: lead ? String(1 + (i % 3)) : '--',
+        epa: lead ? 'Lead' : 'Galvanized (GRR)', epaCls: lead ? 'lead' : 'galv', own:'Split', sys:sys, sysCls:cls(sys), cust:cust, custCls:cls(cust), conn: i % 3 === 0 ? 'Yes' : i % 3 === 1 ? 'No' : 'Not Known', programs:'--', locId:loc });
+      mockLocations.push({ id:loc, address:hn + ' ' + st[0], city:'Buffalo, NY ' + st[1], propClass:PROP[i % PROP.length], lcrTier: lead ? 'Tier ' + (1 + (i % 3)) : '--', programs:'--' });
+    }
+    for(var i = 0; i < 36; i++) add(i, true);
+    for(var j = 0; j < 28; j++) add(j, false);
+    mockData.forEach(setLeadRisk);
+  })();
   mockLocations.forEach(function(l, idx){
     var n = idx + 1;
     var pad = n < 10 ? '0' + n : '' + n;
@@ -12975,6 +12996,7 @@ function pwGateToggleVisibility(){
      straight from the flyout's Asset details cards, added hidden until picked. */
   var _invXCols = null;
   function invExtraCols(){
+    return (_invXCols = []);   /* service line detail fields live in the flyout only, not as table columns */
     if(_invXCols) return _invXCols;
     var seen = { status:1, own:1, sys:1, cust:1, epa:1, conn:1, id:1, address:1, extId:1 }, out = [];
     var cards = slCards(mockData[0]);
@@ -15462,7 +15484,13 @@ function pwGateToggleVisibility(){
     if(!foot) return;
     var lo = total ? pg.from + 1 : 0, hi = Math.min(pg.from + pg.per, total);
     var showTotal = total, showAll = all, showPages = pg.pages;
-    if(key === 'inv' && !activeListViewFilter){ showTotal = invScale(total, all); showAll = invTotal(); showPages = Math.max(1, Math.ceil(showTotal / pg.per)); }
+    if(key === 'inv' && !activeListViewFilter){
+      showTotal = invScale(total, all); showAll = invTotal();
+      /* filtered to one donut segment with no other filters: match the donut's count */
+      var segN = { lead:914, galv:228 }[activeMatFilter];
+      if(segN && total === mockData.filter(function(r){ return !r.deleted && r.epaCls === activeMatFilter; }).length) showTotal = segN;
+      showPages = Math.max(1, Math.ceil(showTotal / pg.per));
+    }
     foot.querySelector('.range-txt').innerHTML = total
       ? 'Showing <b class="num">' + fmtN(lo) + '–' + fmtN(hi) + '</b> of <b class="num">' + fmtN(showTotal) + '</b> ' + noun
         + (showTotal < showAll ? ' <span class="of-all">(filtered from ' + fmtN(showAll) + ')</span>' : '')
@@ -15562,7 +15590,7 @@ function pwGateToggleVisibility(){
     }
     // Every render writes cells in source order; tag them once, then move them into the chosen order.
     function orderRow(tr){
-      if(tr.children.length !== cols.length) return;
+      if(tr.children.length < 2 || tr.querySelector(':scope > td[colspan]')) return;
       if(!tr.hasAttribute('data-citag')){ Array.prototype.forEach.call(tr.children, function(td, i){ td.setAttribute('data-ci', i); }); tr.setAttribute('data-citag', ''); }
       order.forEach(function(i){ var td = tr.querySelector(':scope > [data-ci="'+i+'"]'); if(td) tr.appendChild(td); });
     }
@@ -15572,6 +15600,7 @@ function pwGateToggleVisibility(){
       $$(opts.tableSel + ' tbody tr').forEach(orderRow);
     }
     new MutationObserver(function(){ $$(opts.tableSel + ' tbody tr').forEach(orderRow); }).observe(table.querySelector('tbody'), { childList:true });
+    $$(opts.tableSel + ' tbody tr').forEach(orderRow);
 
     function hiddenCount(){ return Object.keys(hidden).filter(function(k){ return hidden[k]; }).length; }
     function note(msg){
